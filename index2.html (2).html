@@ -1,0 +1,4008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2922" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Safi Pharm" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <!-- PWA SVG Data-URI Icon & Dynamic Manifest for Safi Pharm -->
+  <link
+    id="apple-touch-icon-svg"
+    rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230F2922'/%3E%3Ccircle cx='90' cy='76' r='44' fill='%23163B31' stroke='%235EEAD4' stroke-opacity='0.35' stroke-width='3'/%3E%3Crect x='82' y='52' width='16' height='48' rx='5' fill='%23FFFFFF'/%3E%3Crect x='66' y='68' width='48' height='16' rx='5' fill='%23FFFFFF'/%3E%3Ctext x='90' y='140' text-anchor='middle' font-family='system-ui,sans-serif' font-size='20' font-weight='800' fill='%23FFFFFF'%3ESafi Pharm%3C/text%3E%3Ctext x='90' y='160' text-anchor='middle' font-family='system-ui,sans-serif' font-size='11' font-weight='600' fill='%23A7F3D0'%3EPOS %26 STOCK%3C/text%3E%3C/svg%3E"
+  />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+  <title>صيدلية صافي فارم — نظام المبيعات والمخزون والذمم</title>
+
+  <!-- Tajawal Typography with Crisp Weights -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'Cairo', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    html {
+      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums lining-nums;
+      background-color: #F4F7F6;
+      color: #0F172A;
+      -webkit-tap-highlight-color: transparent;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, button, label, th, td, select, input, textarea, span, p, div {
+      font-family: 'Tajawal', 'Cairo', system-ui, -apple-system, sans-serif;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+
+    .kpi-number {
+      font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    /* Prevent automatic input zoom on iOS Safari */
+    input, select, button, textarea {
+      font-size: 16px;
+    }
+    @media (min-width: 768px) {
+      input, select, button, textarea {
+        font-size: 14px;
+      }
+    }
+
+    /* Clean Print / PDF Styling for Customer Statements */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #statement-print-modal {
+        position: static !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #statement-print-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F4F7F6] text-slate-900">
+
+  <!-- =====================================================
+       Top Navigation Bar (Drawer Toggle + Brand + Quick Actions)
+  ===================================================== -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/90">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button
+          type="button"
+          onclick="openSideDrawer()"
+          aria-label="فتح القائمة الجانبية"
+          class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#0F2922] hover:bg-[#163B31] active:scale-[0.98] text-white text-xs sm:text-sm font-bold transition cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+          <span>القائمة</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('home')"
+          class="flex items-center gap-2.5 min-w-0 text-right cursor-pointer group"
+        >
+          <div class="w-9 h-9 rounded-xl bg-[#0F2922] text-emerald-300 hidden sm:flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div id="header-pharmacy-name" class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-teal-800 transition truncate">
+              صيدلية صافي فارم
+            </div>
+            <p class="text-[11px] sm:text-xs font-medium text-slate-500 truncate">
+              <span id="header-current-view-label" class="font-bold text-teal-800">الرئيسية</span>
+              <span class="mx-1">•</span>
+              <span id="header-pharmacist-name" class="font-semibold text-slate-700">أحمد صافي</span>
+            </p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="switchTab('pos')"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+        >
+          <span>+ فاتورة جديدة</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('notifications')"
+          aria-label="الإشعارات"
+          class="relative p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+          </svg>
+          <span
+            id="header-notif-badge"
+            class="hidden absolute -top-1 -left-1 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[11px] font-bold flex items-center justify-center"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================
+       Slide-Out Side Drawer (All Navigation & Backup Tools)
+  ===================================================== -->
+  <div
+    id="side-drawer-backdrop"
+    onclick="closeSideDrawer()"
+    class="no-print hidden fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-[1px] transition-opacity"
+  ></div>
+
+  <aside
+    id="side-drawer"
+    aria-label="القائمة الجانبية"
+    class="no-print fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-200 ease-out flex flex-col justify-between overflow-y-auto"
+  >
+    <div class="p-4 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-[#0F2922] text-emerald-300 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <p id="drawer-pharmacy-name" class="text-sm font-extrabold text-slate-900 truncate">صيدلية صافي فارم</p>
+            <p id="drawer-pharmacist-name" class="text-xs font-semibold text-teal-800 truncate">د. أحمد صافي</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onclick="closeSideDrawer()"
+          aria-label="إغلاق القائمة"
+          class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+        >✕</button>
+      </div>
+
+      <nav class="space-y-1">
+        <button id="drawer-nav-home" type="button" onclick="selectDrawerTab('home')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+            <span>الرئيسية</span>
+          </span>
+        </button>
+
+        <button id="drawer-nav-pos" type="button" onclick="selectDrawerTab('pos')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+            </svg>
+            <span>فاتورة جديدة</span>
+          </span>
+        </button>
+
+        <button id="drawer-nav-inventory" type="button" onclick="selectDrawerTab('inventory')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+            </svg>
+            <span>المخزون</span>
+          </span>
+          <span id="low-stock-badge" class="hidden px-2 py-0.5 text-[11px] rounded-full bg-amber-500 text-white font-bold">0</span>
+        </button>
+
+        <button id="drawer-nav-sales" type="button" onclick="selectDrawerTab('sales')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" />
+            </svg>
+            <span>سجل المبيعات</span>
+          </span>
+        </button>
+
+        <button id="drawer-nav-customers" type="button" onclick="selectDrawerTab('customers')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+            </svg>
+            <span>العملاء والذمم</span>
+          </span>
+          <span id="debt-customers-badge" class="hidden px-2 py-0.5 text-[11px] rounded-full bg-rose-600 text-white font-bold">0</span>
+        </button>
+
+        <button id="drawer-nav-notifications" type="button" onclick="selectDrawerTab('notifications')" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span>الإشعارات</span>
+          </span>
+          <span id="notif-unread-badge" class="hidden px-2 py-0.5 text-[11px] rounded-full bg-teal-700 text-white font-bold">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-100 bg-slate-50 space-y-2.5">
+      <p class="text-xs font-bold text-slate-600">النسخ الاحتياطي والإعدادات</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onclick="exportBackupJson(); closeSideDrawer();"
+          class="py-2 px-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition cursor-pointer text-center"
+        >
+          تصدير JSON
+        </button>
+        <label class="py-2 px-2.5 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-bold transition cursor-pointer text-center">
+          <span>استيراد JSON</span>
+          <input type="file" id="import-json-input" accept=".json,application/json" onchange="importBackupJson(event); closeSideDrawer();" class="hidden" />
+        </label>
+      </div>
+      <button
+        type="button"
+        onclick="closeSideDrawer(); openSettingsModal();"
+        class="w-full py-2.5 px-3 rounded-xl bg-[#0F2922] hover:bg-[#163B31] text-white text-xs font-bold transition cursor-pointer text-center"
+      >
+        إعدادات الصيدلية
+      </button>
+    </div>
+  </aside>
+
+  <!-- =====================================================
+       Backup Reminder Banner (7 Days / Never Exported)
+  ===================================================== -->
+  <div id="backup-reminder-banner" class="no-print hidden bg-amber-50 border-b border-amber-200 px-3.5 sm:px-6 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-amber-950">
+        <span class="px-2 py-0.5 rounded-md bg-amber-200/90 text-amber-950 text-[11px] font-bold shrink-0">تذكير النسخ الاحتياطي</span>
+        <span id="backup-reminder-text">لم يتم تصدير نسخة احتياطية JSON بعد — يُنصح بحفظ نسخة لبيانات الصيدلية.</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="exportBackupJson()"
+          class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
+        >
+          تصدير JSON الآن
+        </button>
+        <button
+          type="button"
+          onclick="dismissBackupBanner()"
+          class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold cursor-pointer"
+        >
+          لاحقاً
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="no-print fixed bottom-4 left-4 right-4 sm:right-auto sm:left-6 sm:w-96 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =====================================================
+       Main Content Area
+  ===================================================== -->
+  <main class="no-print flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7">
+
+    <!-- ---------------------------------------------------
+         0) Dashboard / Home Tab (High-Contrast Hero + KPIs)
+    ---------------------------------------------------- -->
+    <section id="section-home" class="space-y-6">
+      <div class="rounded-2xl bg-[#0F2922] border border-[#1E4A3E] text-white p-6 sm:p-8 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-2.5 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#194237] border border-emerald-400/25 text-emerald-200 text-xs font-bold">
+            <span>لوحة التحكم الرئيسية</span>
+            <span class="text-emerald-400/60">•</span>
+            <span id="home-today-date">16/12/2026</span>
+          </div>
+
+          <h1 class="text-[26px] sm:text-[30px] font-extrabold text-white leading-tight tracking-[-0.01em]">
+            أهلاً بك، د. <span id="home-pharmacist-name">أحمد صافي</span>
+          </h1>
+
+          <p class="text-[15px] font-medium text-[#CBECE1] leading-[1.65]">
+            نظام إدارة <strong id="home-pharmacy-name" class="text-white font-bold">صيدلية صافي فارم</strong> — متابعة الأصناف والمبيعات والذمم والنسخ الاحتياطي بوضوح ودقة.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+          <button
+            type="button"
+            onclick="switchTab('pos')"
+            class="px-5 py-3.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 active:scale-[0.99] text-[#0B201A] text-sm font-extrabold transition cursor-pointer text-center"
+          >
+            + فاتورة جديدة
+          </button>
+          <button
+            type="button"
+            onclick="switchTab('inventory')"
+            class="px-5 py-2.5 rounded-xl bg-[#183F34] hover:bg-[#1F4E41] text-emerald-100 border border-emerald-300/20 text-xs sm:text-sm font-bold transition cursor-pointer text-center"
+          >
+            إدارة المخزون
+          </button>
+        </div>
+      </div>
+
+      <!-- Primary KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+        <div
+          onclick="switchTab('inventory')"
+          class="bg-white hover:border-teal-600/50 rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[13px] sm:text-[14px] font-semibold text-slate-600">إجمالي الأصناف</span>
+            <span id="home-low-stock-pill" class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-[11px] font-bold">0 منخفض</span>
+          </div>
+          <p id="home-total-items" class="kpi-number text-slate-900">0</p>
+          <p class="text-xs font-medium text-slate-500">الأصناف المسجلة في المخزون</p>
+        </div>
+
+        <div
+          onclick="switchTab('sales')"
+          class="bg-white hover:border-teal-600/50 rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[13px] sm:text-[14px] font-semibold text-slate-600">مبيعات اليوم</span>
+            <span id="home-today-invoices-pill" class="px-2 py-0.5 rounded-md bg-teal-50 text-teal-900 border border-teal-200 text-[11px] font-bold">0 فاتورة</span>
+          </div>
+          <p id="home-today-sales" class="kpi-number text-teal-800">0.00 ₪</p>
+          <p class="text-xs font-semibold text-emerald-700">الربح: <span id="home-today-profit">0.00 ₪</span></p>
+        </div>
+
+        <div
+          onclick="switchTab('customers')"
+          class="bg-white hover:border-teal-600/50 rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[13px] sm:text-[14px] font-semibold text-slate-600">إجمالي الدَّين</span>
+            <span id="home-debtors-pill" class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-900 border border-rose-200 text-[11px] font-bold">0 عميل</span>
+          </div>
+          <p id="home-total-debt" class="kpi-number text-rose-700">0.00 ₪</p>
+          <p class="text-xs font-medium text-slate-500">الذمم المستحقة على العملاء</p>
+        </div>
+
+        <div
+          onclick="switchTab('notifications')"
+          class="bg-white hover:border-teal-600/50 rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-2 transition cursor-pointer"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[13px] sm:text-[14px] font-semibold text-slate-600">الإشعارات</span>
+            <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">التنبيهات</span>
+          </div>
+          <p id="home-unread-alerts" class="kpi-number text-slate-900">0</p>
+          <p class="text-xs font-medium text-slate-500">إشعار غير مقروء</p>
+        </div>
+      </div>
+
+      <!-- Daily Payment Methods Summary -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-[16px] sm:text-[18px] font-bold text-slate-900">صناديق الدفع اليوم (ILS)</h2>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('sales')"
+            class="text-xs sm:text-sm font-bold text-teal-800 hover:text-teal-950 cursor-pointer"
+          >
+            سجل المبيعات ←
+          </button>
+        </div>
+        <div id="home-cashboxes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- Clean Section Shortcuts -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <button
+          type="button"
+          onclick="switchTab('inventory')"
+          class="bg-white hover:bg-slate-50 rounded-2xl border border-slate-200/90 p-4 text-right transition cursor-pointer flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-bold text-slate-900">المخزون</p>
+            <p class="text-xs text-slate-500 mt-0.5">الأصناف والوحدات</p>
+          </div>
+          <span class="text-teal-700 font-bold text-base">←</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('sales')"
+          class="bg-white hover:bg-slate-50 rounded-2xl border border-slate-200/90 p-4 text-right transition cursor-pointer flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-bold text-slate-900">سجل المبيعات</p>
+            <p class="text-xs text-slate-500 mt-0.5">الفواتير والتعديل</p>
+          </div>
+          <span class="text-teal-700 font-bold text-base">←</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('customers')"
+          class="bg-white hover:bg-slate-50 rounded-2xl border border-slate-200/90 p-4 text-right transition cursor-pointer flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-bold text-slate-900">العملاء والذمم</p>
+            <p class="text-xs text-slate-500 mt-0.5">PDF وواتساب</p>
+          </div>
+          <span class="text-teal-700 font-bold text-base">←</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="switchTab('notifications')"
+          class="bg-white hover:bg-slate-50 rounded-2xl border border-slate-200/90 p-4 text-right transition cursor-pointer flex items-center justify-between"
+        >
+          <div>
+            <p class="text-sm font-bold text-slate-900">الإشعارات</p>
+            <p class="text-xs text-slate-500 mt-0.5">النواقص والتذكيرات</p>
+          </div>
+          <span class="text-teal-700 font-bold text-base">←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------
+         1) New Invoice / POS Tab
+    ---------------------------------------------------- -->
+    <section id="section-pos" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Item Selection & Unit Controls -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900">إضافة صنف إلى الفاتورة</h2>
+              <p class="text-xs text-slate-500 mt-0.5">الوحدة الافتراضية: شريط • يدعم البيع بالشريط أو الحبة أو العلبة</p>
+            </div>
+            <span id="pos-live-datetime" class="text-xs font-semibold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg"></span>
+          </div>
+
+          <div>
+            <label for="pos-search" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">بحث سريع عن صنف</label>
+            <input
+              type="text"
+              id="pos-search"
+              oninput="handlePosSearchInput()"
+              placeholder="اكتب اسم الدواء أو الصنف..."
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="pos-item-select" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">اختيار الصنف من المخزون</label>
+            <select
+              id="pos-item-select"
+              onchange="onPosSelectionChange()"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-bold text-slate-900 outline-none"
+            ></select>
+          </div>
+
+          <div id="pos-selected-card" class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p id="pos-selected-name" class="text-sm font-extrabold text-slate-900">—</p>
+              <p id="pos-selected-pack-info" class="text-xs font-medium text-slate-600 mt-0.5">—</p>
+            </div>
+            <span id="pos-selected-stock-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900">
+              المتاح: 0 حبة
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="pos-unit-select" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">وحدة البيع</label>
+              <select
+                id="pos-unit-select"
+                onchange="onPosUnitChanged()"
+                class="w-full rounded-xl border border-slate-300 bg-white focus:border-teal-700 px-3 py-2.5 font-bold text-slate-900 outline-none"
+              >
+                <option value="strip" selected>شريط (افتراضي)</option>
+                <option value="tablet">حبة</option>
+                <option value="box">علبة</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="pos-qty-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">الكمية</label>
+              <input
+                type="number"
+                id="pos-qty-input"
+                min="1"
+                step="1"
+                value="1"
+                oninput="evaluatePosAlerts()"
+                class="w-full rounded-xl border border-slate-300 bg-white focus:border-teal-700 px-3 py-2.5 text-center font-extrabold text-slate-900 outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="pos-sell-price-input" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1">سعر الوحدة (₪)</label>
+              <input
+                type="number"
+                id="pos-sell-price-input"
+                step="0.01"
+                min="0"
+                placeholder="0.00"
+                oninput="evaluatePosAlerts()"
+                class="w-full rounded-xl border border-slate-300 bg-white focus:border-teal-700 px-3 py-2.5 font-extrabold text-teal-800 outline-none"
+              />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-600 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2">
+            <span>تكلفة الجملة للوحدة المختارة:</span>
+            <strong id="pos-unit-wholesale-display" class="text-amber-900 font-bold">0.00 ₪</strong>
+          </div>
+
+          <!-- POS Alerts (Invalid Price, Stock Issues, Below Wholesale Confirmation) -->
+          <div id="pos-alerts-box" class="hidden space-y-2">
+            <div id="alert-invalid-price" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-800"></div>
+            <div id="alert-stock-issue" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-xs font-bold text-rose-800"></div>
+            <div id="alert-below-wholesale" class="hidden rounded-xl bg-amber-50 border border-amber-300 p-3 space-y-2">
+              <p id="alert-below-wholesale-text" class="text-xs font-bold text-amber-950"></p>
+              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-amber-950 cursor-pointer">
+                <input type="checkbox" id="confirm-below-wholesale-check" onchange="evaluatePosAlerts()" class="rounded border-amber-400 text-teal-700" />
+                <span>أؤكد البيع بأقل من سعر الجملة</span>
+              </label>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="pos-add-to-cart-btn"
+            onclick="addItemToCurrentInvoice()"
+            class="w-full py-3 px-4 rounded-xl bg-[#0F2922] hover:bg-[#163B31] active:scale-[0.99] text-white font-bold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            + إضافة الصنف إلى الفاتورة
+          </button>
+        </div>
+
+        <!-- Current Invoice Summary & Checkout -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900">الفاتورة الحالية</h2>
+            <button
+              type="button"
+              id="pos-clear-cart-btn"
+              onclick="clearCurrentInvoice()"
+              class="hidden text-xs font-bold text-rose-700 hover:bg-rose-50 px-2.5 py-1 rounded-lg cursor-pointer"
+            >
+              تفريغ
+            </button>
+          </div>
+
+          <div id="pos-cart-list" class="space-y-2.5 max-h-80 overflow-y-auto">
+            <p class="text-center py-8 text-xs sm:text-sm text-slate-400 font-semibold">لا توجد أصناف في الفاتورة حتى الآن</p>
+          </div>
+
+          <div class="space-y-2.5 pt-2 border-t border-slate-100">
+            <label for="pos-payment-method" class="block text-xs sm:text-sm font-bold text-slate-700">
+              صندوق / طريقة الدفع
+            </label>
+            <select
+              id="pos-payment-method"
+              onchange="onPaymentMethodChanged()"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-bold text-slate-900 outline-none"
+            >
+              <option value="cash" selected>نقدي</option>
+              <option value="palpay">بال باي</option>
+              <option value="jawwalpay">جوال باي</option>
+              <option value="bop">بنك فلسطين</option>
+              <option value="credit">آجل</option>
+            </select>
+
+            <div id="credit-customer-box" class="hidden rounded-xl bg-amber-50/80 border border-amber-200 p-3 space-y-2.5">
+              <div>
+                <label for="pos-customer-select" class="block text-xs font-bold text-amber-950 mb-1">
+                  اختر عميلاً أو أضف عميلاً جديداً
+                </label>
+                <select
+                  id="pos-customer-select"
+                  onchange="onCreditCustomerSelectChange()"
+                  class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 outline-none"
+                ></select>
+              </div>
+
+              <div id="new-credit-customer-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  id="pos-new-customer-name"
+                  placeholder="اسم العميل *"
+                  class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium outline-none"
+                />
+                <input
+                  type="tel"
+                  id="pos-new-customer-phone"
+                  placeholder="رقم واتساب (059...)"
+                  class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-medium outline-none"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#0F2922] text-white p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs text-emerald-200">
+              <span>الربح التقديري:</span>
+              <span id="pos-cart-profit" class="font-bold text-sm">0.00 ₪</span>
+            </div>
+            <div class="flex items-center justify-between border-t border-emerald-400/20 pt-2">
+              <span class="text-sm font-bold">إجمالي الفاتورة:</span>
+              <span id="pos-cart-total" class="text-xl font-extrabold text-emerald-300">0.00 ₪</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="pos-save-invoice-btn"
+            onclick="saveCurrentInvoice()"
+            disabled
+            class="w-full py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 active:scale-[0.99] text-white font-extrabold text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+          >
+            حفظ الفاتورة
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------
+         2) Inventory Tab
+    ---------------------------------------------------- -->
+    <section id="section-inventory" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <h2 id="inv-form-title" class="text-[17px] sm:text-[18px] font-bold text-slate-900">إضافة صنف جديد للمخزون</h2>
+            <span id="inv-pack-summary-badge" class="px-2.5 py-1 rounded-lg bg-teal-50 border border-teal-200 text-teal-950 text-xs font-bold">
+              1 علبة = 3 شريط = 30 حبة
+            </span>
+          </div>
+          <button
+            type="button"
+            id="inv-cancel-edit-btn"
+            onclick="resetInventoryForm()"
+            class="hidden text-xs font-bold text-slate-600 hover:bg-slate-100 px-3 py-1.5 rounded-lg cursor-pointer"
+          >
+            إلغاء التعديل
+          </button>
+        </div>
+
+        <form id="inventory-form" onsubmit="handleSaveInventoryItem(event)" class="space-y-4">
+          <input type="hidden" id="inv-item-id" />
+
+          <!-- Row 1: Name + Packaging Structure -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+            <div class="sm:col-span-2 lg:col-span-6">
+              <label for="inv-name" class="block text-xs font-bold text-slate-700 mb-1">اسم الصنف / الدواء *</label>
+              <input
+                type="text"
+                id="inv-name"
+                required
+                placeholder="مثال: Panadol Extra 24 Tablets"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-semibold outline-none"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="inv-strips-per-box" class="block text-xs font-bold text-slate-700 mb-1">عدد الأشرطة في العلبة (0 بلا أشرطة)</label>
+              <input
+                type="number"
+                id="inv-strips-per-box"
+                min="0"
+                step="1"
+                value="3"
+                oninput="onInvPackagingChanged()"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-bold outline-none"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="inv-tabs-per-strip" class="block text-xs font-bold text-slate-700 mb-1">عدد الحبات في الشريط / العلبة *</label>
+              <input
+                type="number"
+                id="inv-tabs-per-strip"
+                min="1"
+                step="1"
+                required
+                value="10"
+                oninput="onInvPackagingChanged()"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-bold outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Row 2: Bidirectional Auto-Calculated Selling & Wholesale Prices (Strip-First Primary) -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+            <!-- Selling Prices -->
+            <div class="rounded-xl bg-teal-50/50 border border-teal-200/80 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-teal-950">أسعار البيع للجمهور (₪) — حساب تلقائي</span>
+                <span class="text-[11px] font-semibold text-teal-800">الشريط أساسي</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label for="inv-sell-strip" class="block text-[11px] font-extrabold text-teal-900 mb-1">سعر الشريط *</label>
+                  <input
+                    type="number"
+                    id="inv-sell-strip"
+                    step="0.01"
+                    min="0"
+                    placeholder="0.00"
+                    oninput="onInvPriceInput('sell', 'strip')"
+                    class="w-full rounded-xl border-2 border-teal-600 bg-white focus:border-teal-800 px-2.5 py-2 font-extrabold text-teal-950 outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="inv-sell-tablet" class="block text-[11px] font-bold text-slate-700 mb-1">سعر الحبة (تلقائي) *</label>
+                  <input
+                    type="number"
+                    id="inv-sell-tablet"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0.00"
+                    oninput="onInvPriceInput('sell', 'tablet')"
+                    class="w-full rounded-xl border border-teal-300 bg-white focus:border-teal-700 px-2.5 py-2 font-extrabold text-teal-900 outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="inv-sell-box" class="block text-[11px] font-bold text-slate-700 mb-1">سعر العلبة (تلقائي)</label>
+                  <input
+                    type="number"
+                    id="inv-sell-box"
+                    step="0.01"
+                    min="0"
+                    placeholder="0.00"
+                    oninput="onInvPriceInput('sell', 'box')"
+                    class="w-full rounded-xl border border-teal-300 bg-white focus:border-teal-700 px-2.5 py-2 font-extrabold text-teal-900 outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Wholesale Cost Prices -->
+            <div class="rounded-xl bg-amber-50/60 border border-amber-200/80 p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-amber-950">أسعار الجملة / التكلفة (₪) — حساب تلقائي</span>
+                <span class="text-[11px] font-semibold text-amber-900">الشريط أساسي</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2.5">
+                <div>
+                  <label for="inv-wholesale-strip" class="block text-[11px] font-extrabold text-amber-950 mb-1">تكلفة الشريط *</label>
+                  <input
+                    type="number"
+                    id="inv-wholesale-strip"
+                    step="0.01"
+                    min="0"
+                    placeholder="0.00"
+                    oninput="onInvPriceInput('wholesale', 'strip')"
+                    class="w-full rounded-xl border-2 border-amber-500 bg-white focus:border-amber-700 px-2.5 py-2 font-extrabold text-amber-950 outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="inv-wholesale-tablet" class="block text-[11px] font-bold text-slate-700 mb-1">تكلفة الحبة (تلقائي) *</label>
+                  <input
+                    type="number"
+                    id="inv-wholesale-tablet"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    placeholder="0.00"
+                    oninput="onInvPriceInput('wholesale', 'tablet')"
+                    class="w-full rounded-xl border border-amber-300 bg-white focus:border-amber-700 px-2.5 py-2 font-extrabold text-amber-950 outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="inv-wholesale-box" class="block text-[11px] font-bold text-slate-700 mb-1">تكلفة العلبة (تلقائي)</label>
+                  <input
+                    type="number"
+                    id="inv-wholesale-box"
+                    step="0.01"
+                    min="0"
+                    placeholder="0.00"
+                    oninput="onInvPriceInput('wholesale', 'box')"
+                    class="w-full rounded-xl border border-amber-300 bg-white focus:border-amber-700 px-2.5 py-2 font-extrabold text-amber-950 outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: Stock Quantity Entry (Default Strip) + Low Stock Threshold + Submit -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-end">
+            <div class="lg:col-span-3">
+              <label for="inv-stock-qty" class="block text-xs font-bold text-slate-700 mb-1">الكمية المتوفرة *</label>
+              <input
+                type="number"
+                id="inv-stock-qty"
+                min="0"
+                step="1"
+                required
+                placeholder="0"
+                oninput="updateInvStockPreview()"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-bold outline-none"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="inv-stock-unit" class="block text-xs font-bold text-slate-700 mb-1">وحدة الإدخال (افتراضي: شريط)</label>
+              <select
+                id="inv-stock-unit"
+                onchange="updateInvStockPreview()"
+                class="w-full rounded-xl border border-slate-300 bg-white focus:border-teal-700 px-3 py-2.5 font-bold text-slate-900 outline-none"
+              >
+                <option value="strip" selected>شريط (افتراضي)</option>
+                <option value="box">علبة</option>
+                <option value="tablet">حبة</option>
+              </select>
+            </div>
+
+            <div class="lg:col-span-3">
+              <label for="inv-low-threshold" class="block text-xs font-bold text-slate-700 mb-1">حد تنبيه النواقص (حبة) *</label>
+              <input
+                type="number"
+                id="inv-low-threshold"
+                min="0"
+                step="1"
+                required
+                value="10"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 font-bold outline-none"
+              />
+            </div>
+
+            <div class="lg:col-span-3">
+              <button
+                type="submit"
+                id="inv-submit-btn"
+                class="w-full py-2.5 px-5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition cursor-pointer"
+              >
+                حفظ الصنف في المخزون
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <p id="inv-stock-equiv-preview" class="text-xs font-bold text-slate-700 bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2.5">
+              إجمالي الحبات في المخزون: 0 حبة
+            </p>
+            <p id="inv-profit-margin-preview" class="text-xs font-bold text-emerald-900 bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-3.5 py-2.5">
+              هامش الربح التلقائي: شريط 0.00 ₪ • حبة 0.00 ₪ • علبة 0.00 ₪
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900">قائمة الأصناف</h2>
+          <input
+            type="text"
+            id="inv-search"
+            oninput="renderInventoryList()"
+            placeholder="ابحث عن صنف..."
+            class="w-full sm:w-72 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2 outline-none"
+          />
+        </div>
+        <div id="inventory-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------
+         3) Sales History, Cashboxes & Date Filter Tab
+    ---------------------------------------------------- -->
+    <section id="section-sales" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900">تصفية سجل المبيعات حسب التاريخ</h2>
+            <p class="text-xs text-slate-500">تحديث تلقائي لإجماليات الفترة وصناديق الدفع</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="filter-mode-today" onclick="setSalesFilterMode('today')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">اليوم</button>
+            <button type="button" id="filter-mode-single" onclick="setSalesFilterMode('single')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">تاريخ محدد</button>
+            <button type="button" id="filter-mode-range" onclick="setSalesFilterMode('range')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">من - إلى تاريخ</button>
+            <button type="button" id="filter-mode-all" onclick="setSalesFilterMode('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer">الكل</button>
+          </div>
+        </div>
+
+        <div id="sales-filter-single-box" class="hidden pt-1 flex flex-wrap items-center gap-2">
+          <label for="sales-single-date" class="text-xs font-bold text-slate-700">التاريخ:</label>
+          <input
+            type="date"
+            id="sales-single-date"
+            onchange="renderSalesAndCashboxes()"
+            class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-teal-700"
+          />
+        </div>
+
+        <div id="sales-filter-range-box" class="hidden pt-1 flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <label for="sales-range-from" class="text-xs font-bold text-slate-700">من:</label>
+            <input
+              type="date"
+              id="sales-range-from"
+              onchange="renderSalesAndCashboxes()"
+              class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-teal-700"
+            />
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="sales-range-to" class="text-xs font-bold text-slate-700">إلى:</label>
+            <input
+              type="date"
+              id="sales-range-to"
+              onchange="renderSalesAndCashboxes()"
+              class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-bold outline-none focus:border-teal-700"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4">
+          <span id="sales-period-total-label" class="text-[13px] font-semibold text-slate-600">إجمالي المبيعات</span>
+          <p id="sales-today-total" class="kpi-number text-teal-800 mt-1">0.00 ₪</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4">
+          <span id="sales-period-count-label" class="text-[13px] font-semibold text-slate-600">عدد الفواتير</span>
+          <p id="sales-today-count" class="kpi-number text-slate-900 mt-1">0</p>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-4">
+          <span id="sales-period-profit-label" class="text-[13px] font-semibold text-slate-600">الربح التقديري</span>
+          <p id="sales-today-profit" class="kpi-number text-emerald-700 mt-1">0.00 ₪</p>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <h2 id="cashboxes-period-title" class="text-[16px] sm:text-[18px] font-bold text-slate-900">صناديق الدفع (ILS)</h2>
+          <span class="text-xs text-slate-500">يشمل الفواتير وتسديدات الذمم</span>
+        </div>
+        <div id="cashboxes-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-[16px] sm:text-[18px] font-bold text-slate-900">سجل الفواتير</h2>
+          <span id="sales-filter-summary-badge" class="text-xs font-bold text-teal-900 bg-teal-50 px-2.5 py-1 rounded-lg">اليوم</span>
+        </div>
+        <div id="sales-history-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------
+         4) Customers & Credit / Debt Tab (PDF + WhatsApp)
+    ---------------------------------------------------- -->
+    <section id="section-customers" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+        <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900 border-b border-slate-100 pb-3">
+          إضافة عميل جديد لحساب الدَّين
+        </h2>
+        <form id="add-customer-form" onsubmit="handleAddCustomer(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+          <div>
+            <label for="cust-name" class="block text-xs font-bold text-slate-700 mb-1">اسم العميل *</label>
+            <input
+              type="text"
+              id="cust-name"
+              required
+              placeholder="مثال: محمود أبو صافي"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 outline-none"
+            />
+          </div>
+          <div>
+            <label for="cust-phone" class="block text-xs font-bold text-slate-700 mb-1">رقم الجوال / واتساب *</label>
+            <input
+              type="tel"
+              id="cust-phone"
+              required
+              placeholder="مثال: 0599123456"
+              class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-teal-700 px-3.5 py-2.5 outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm transition cursor-pointer"
+          >
+            + إضافة العميل
+          </button>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900">قائمة العملاء والذمم</h2>
+            <p class="text-xs text-slate-500">تحصيل الدفعات وفتح كشف الحساب التفصيلي (PDF / واتساب)</p>
+          </div>
+          <span id="total-receivables-badge" class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs sm:text-sm font-bold self-start sm:self-auto">
+            إجمالي الديون المستحقة: 0.00 ₪
+          </span>
+        </div>
+
+        <div id="customers-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------
+         5) Notifications Center Tab
+    ---------------------------------------------------- -->
+    <section id="section-notifications" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+          <div>
+            <h2 class="text-[17px] sm:text-[18px] font-bold text-slate-900">مركز الإشعارات والتنبيهات</h2>
+            <p class="text-xs text-slate-500">نواقص المخزون، ذمم العملاء، البيع تحت الجملة، تعديلات الفواتير، وتذكير النسخ الاحتياطي</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="markAllNotificationsRead()"
+              class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer"
+            >
+              تعليم الكل كمقروء
+            </button>
+            <button
+              type="button"
+              onclick="clearReadNotifications()"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+            >
+              مسح المقروء
+            </button>
+          </div>
+        </div>
+
+        <div id="live-alerts-summary-cards" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        <div id="notifications-feed-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print border-t border-slate-200/80 bg-white py-3.5 px-4 text-center text-xs font-medium text-slate-500">
+    <span id="footer-brand-label">صيدلية صافي فارم — الصيدلي المسؤول: أحمد صافي</span> • لإضافته على الآيفون: افتحه في Safari واختر «إضافة إلى الشاشة الرئيسية»
+  </footer>
+
+  <!-- =====================================================
+       Settings Modal
+  ===================================================== -->
+  <div id="settings-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-md p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 class="text-base font-bold text-slate-900">إعدادات الصيدلية</h3>
+        <button type="button" onclick="closeSettingsModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="handleSaveSettings(event)" class="space-y-3.5">
+        <div>
+          <label for="set-pharmacy-name" class="block text-xs font-bold text-slate-700 mb-1">اسم الصيدلية *</label>
+          <input type="text" id="set-pharmacy-name" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none focus:border-teal-700" />
+        </div>
+        <div>
+          <label for="set-pharmacist-name" class="block text-xs font-bold text-slate-700 mb-1">الصيدلي المسؤول *</label>
+          <input type="text" id="set-pharmacist-name" required class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none focus:border-teal-700" />
+        </div>
+        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onclick="resetDemoData()"
+            class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer"
+          >
+            استعادة البيانات التجريبية / تفريغ
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">إلغاء</button>
+            <button type="submit" class="px-5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold cursor-pointer">حفظ</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       Full Invoice Edit & Returns Modal
+  ===================================================== -->
+  <div id="edit-invoice-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-3xl p-4 sm:p-6 space-y-4 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 id="edit-inv-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">تعديل الفاتورة #101</h3>
+          <p class="text-xs text-slate-500">تعديل التاريخ، صندوق الدفع، العميل، أو كميات وأسعار الأصناف (مرتجع جزئي أو كامل)</p>
+        </div>
+        <button type="button" onclick="closeEditInvoiceModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-inv-id" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="edit-inv-datetime" class="block text-xs font-bold text-slate-700 mb-1">تاريخ ووقت الفاتورة *</label>
+          <input
+            type="datetime-local"
+            id="edit-inv-datetime"
+            required
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 font-bold outline-none focus:border-teal-700"
+          />
+        </div>
+
+        <div>
+          <label for="edit-inv-payment-method" class="block text-xs font-bold text-slate-700 mb-1">صندوق / طريقة الدفع *</label>
+          <select
+            id="edit-inv-payment-method"
+            onchange="onEditInvPaymentMethodChanged()"
+            class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2.5 font-bold outline-none focus:border-teal-700"
+          >
+            <option value="cash">نقدي</option>
+            <option value="palpay">بال باي</option>
+            <option value="jawwalpay">جوال باي</option>
+            <option value="bop">بنك فلسطين</option>
+            <option value="credit">آجل</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="edit-inv-credit-box" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 space-y-2.5">
+        <div>
+          <label for="edit-inv-customer-select" class="block text-xs font-bold text-amber-950 mb-1">العميل المسجل عليه الدَّين</label>
+          <select
+            id="edit-inv-customer-select"
+            onchange="onEditInvCustomerSelectChange()"
+            class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold outline-none"
+          ></select>
+        </div>
+        <div id="edit-inv-new-customer-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="text" id="edit-inv-new-cust-name" placeholder="اسم العميل الجديد *" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-medium outline-none" />
+          <input type="tel" id="edit-inv-new-cust-phone" placeholder="رقم الجوال / واتساب" class="w-full rounded-xl border border-amber-300 bg-white px-3 py-2 text-xs font-medium outline-none" />
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <h4 class="text-sm font-bold text-slate-900">أصناف الفاتورة</h4>
+        <div id="edit-inv-lines-list" class="space-y-2.5"></div>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-slate-800">+ إضافة صنف جديد إلى الفاتورة</p>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+          <div class="sm:col-span-5">
+            <label for="edit-add-item-select" class="block text-[11px] font-bold text-slate-600 mb-1">الصنف</label>
+            <select id="edit-add-item-select" onchange="onEditAddItemSelectionChange()" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold outline-none"></select>
+          </div>
+          <div class="sm:col-span-3">
+            <label for="edit-add-unit-select" class="block text-[11px] font-bold text-slate-600 mb-1">الوحدة</label>
+            <select id="edit-add-unit-select" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold outline-none">
+              <option value="strip" selected>شريط (افتراضي)</option>
+              <option value="tablet">حبة</option>
+              <option value="box">علبة</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="edit-add-qty-input" class="block text-[11px] font-bold text-slate-600 mb-1">الكمية</label>
+            <input type="number" id="edit-add-qty-input" min="1" step="1" value="1" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-center text-xs font-bold outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <button
+              type="button"
+              onclick="addLineToEditInvoice()"
+              class="w-full py-2 px-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
+            >
+              إضافة
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <label for="edit-inv-note" class="block text-xs font-bold text-slate-700 mb-1">ملاحظة التعديل / سبب المرتجع (اختياري)</label>
+        <input
+          type="text"
+          id="edit-inv-note"
+          placeholder="مثال: مرتجع شريط واحد أو تعديل سعر..."
+          class="w-full rounded-xl border border-slate-300 bg-slate-50 focus:bg-white px-3.5 py-2 text-xs sm:text-sm font-medium outline-none focus:border-teal-700"
+        />
+      </div>
+
+      <div class="rounded-xl bg-[#0F2922] text-white p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-xs text-emerald-200">الربح التقديري الجديد:</span>
+          <p id="edit-inv-profit-preview" class="text-base font-extrabold text-emerald-300">0.00 ₪</p>
+        </div>
+        <div class="text-left">
+          <span class="text-xs text-slate-300">الإجمالي الجديد للفاتورة:</span>
+          <p id="edit-inv-total-preview" class="text-xl font-extrabold text-white">0.00 ₪</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button
+          type="button"
+          onclick="deleteEditedInvoice()"
+          class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          حذف الفاتورة (مرتجع كامل)
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="closeEditInvoiceModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            إلغاء
+          </button>
+          <button
+            type="button"
+            onclick="saveEditedInvoice()"
+            class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs sm:text-sm font-bold cursor-pointer"
+          >
+            حفظ التعديلات
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       Customer Payment Modal
+  ===================================================== -->
+  <div id="payment-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-950/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 w-full max-w-md p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="pay-modal-title" class="text-base font-bold text-slate-900">تسجيل دفعة تسديد</h3>
+          <p id="pay-modal-balance" class="text-xs font-bold text-rose-700 mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closePaymentModal()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="handleRecordCustomerPayment(event)" class="space-y-3.5">
+        <input type="hidden" id="pay-customer-id" />
+
+        <div>
+          <label for="pay-amount-input" class="block text-xs font-bold text-slate-700 mb-1">المبلغ المدفوع (₪) *</label>
+          <input
+            type="number"
+            id="pay-amount-input"
+            step="0.01"
+            min="0.01"
+            required
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 font-bold outline-none focus:border-teal-700"
+          />
+        </div>
+
+        <div>
+          <label for="pay-cashbox-select" class="block text-xs font-bold text-slate-700 mb-1">صندوق استلام الدفعة *</label>
+          <select
+            id="pay-cashbox-select"
+            class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 font-bold outline-none focus:border-teal-700"
+          >
+            <option value="cash">نقدي</option>
+            <option value="palpay">بال باي</option>
+            <option value="jawwalpay">جوال باي</option>
+            <option value="bop">بنك فلسطين</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="pay-note-input" class="block text-xs font-bold text-slate-700 mb-1">ملاحظة (اختياري)</label>
+          <input
+            type="text"
+            id="pay-note-input"
+            placeholder="مثال: دفعة جزئية"
+            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 outline-none focus:border-teal-700"
+          />
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closePaymentModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold cursor-pointer">تأكيد الدفعة</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       Customer Debt Statement Modal (PDF + WhatsApp)
+  ===================================================== -->
+  <div id="statement-print-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div id="statement-print-card" class="bg-white rounded-2xl border border-slate-200 w-full max-w-3xl p-5 sm:p-7 space-y-5 shadow-2xl my-auto">
+      <div class="no-print flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl bg-[#0F2922] hover:bg-[#163B31] text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            طباعة / حفظ PDF
+          </button>
+          <button
+            type="button"
+            id="statement-whatsapp-btn"
+            class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            إرسال عبر واتساب
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="closeStatementModal()"
+          class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold cursor-pointer"
+        >
+          إغلاق
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b-2 border-[#0F2922] pb-4">
+        <div>
+          <h2 id="stmt-pharmacy-name" class="text-xl sm:text-2xl font-extrabold text-[#0F2922]">صيدلية صافي فارم</h2>
+          <p class="text-xs sm:text-sm text-slate-700 mt-0.5">
+            الصيدلي المسؤول: <span id="stmt-pharmacist-name" class="font-bold">أحمد صافي</span>
+          </p>
+          <p class="text-xs text-slate-500 mt-1">كشف حساب تفصيلي للذمم والديون</p>
+        </div>
+
+        <div class="sm:text-left bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs sm:text-sm">
+          <p>العميل: <strong id="stmt-customer-name" class="text-slate-900">—</strong></p>
+          <p class="mt-0.5">الجوال: <strong id="stmt-customer-phone" class="text-slate-800">—</strong></p>
+          <p class="mt-0.5 text-xs text-slate-500">تاريخ الكشف: <span id="stmt-date">—</span></p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900">جدول الفواتير الآجلة</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-right text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="p-2.5 border-b border-slate-200">رقم الفاتورة</th>
+                <th class="p-2.5 border-b border-slate-200">التاريخ والوقت</th>
+                <th class="p-2.5 border-b border-slate-200">الأصناف والوحدات والكميات</th>
+                <th class="p-2.5 border-b border-slate-200">المبلغ (₪)</th>
+                <th class="no-print p-2.5 border-b border-slate-200">إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="stmt-invoices-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900">جدول الدفعات والتسديدات</h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-right text-xs sm:text-sm border-collapse">
+            <thead class="bg-slate-100 text-slate-800">
+              <tr>
+                <th class="p-2.5 border-b border-slate-200">التاريخ والوقت</th>
+                <th class="p-2.5 border-b border-slate-200">صندوق الدفع</th>
+                <th class="p-2.5 border-b border-slate-200">ملاحظة</th>
+                <th class="p-2.5 border-b border-slate-200">المسدد (₪)</th>
+              </tr>
+            </thead>
+            <tbody id="stmt-payments-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-xl bg-[#0F2922] text-white p-4">
+        <div>
+          <span class="text-xs text-slate-300">إجمالي الديون</span>
+          <p id="stmt-total-debt" class="text-lg font-extrabold text-amber-300 mt-0.5">0.00 ₪</p>
+        </div>
+        <div>
+          <span class="text-xs text-slate-300">إجمالي المسدد</span>
+          <p id="stmt-total-paid" class="text-lg font-extrabold text-emerald-300 mt-0.5">0.00 ₪</p>
+        </div>
+        <div>
+          <span class="text-xs text-slate-300">الرصيد المتبقي المستحق</span>
+          <p id="stmt-remaining" class="text-xl font-extrabold text-rose-300 mt-0.5">0.00 ₪</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       Application Logic (JavaScript)
+  ===================================================== -->
+  <script>
+    const STORAGE_KEYS = {
+      SETTINGS: 'safi_pharm_v2_settings',
+      INVENTORY: 'safi_pharm_v2_inventory',
+      INVOICES: 'safi_pharm_v2_invoices',
+      CUSTOMERS: 'safi_pharm_v2_customers',
+      NOTIFICATIONS: 'safi_pharm_v2_notifications',
+      LAST_BACKUP_AT: 'safi_pharm_v2_last_backup_at'
+    };
+
+    const DEFAULT_SETTINGS = {
+      pharmacyName: 'صيدلية صافي فارم',
+      pharmacistName: 'أحمد صافي'
+    };
+
+    const PAYMENT_LABELS = {
+      cash: 'نقدي',
+      palpay: 'بال باي',
+      jawwalpay: 'جوال باي',
+      bop: 'بنك فلسطين',
+      credit: 'آجل'
+    };
+
+    const UNIT_LABELS = {
+      tablet: 'حبة',
+      strip: 'شريط',
+      box: 'علبة'
+    };
+
+    const DEFAULT_INVENTORY = [
+      {
+        id: 'med-1',
+        name: 'Panadol Extra 24 Tablets',
+        sellTablet: 1.50,
+        wholesaleTablet: 1.00,
+        stockTablets: 48,
+        tabletsPerStrip: 12,
+        stripsPerBox: 2,
+        lowStockThreshold: 12
+      },
+      {
+        id: 'med-2',
+        name: 'Augmentin 1g 14 Tablets',
+        sellTablet: 5.00,
+        wholesaleTablet: 3.60,
+        stockTablets: 28,
+        tabletsPerStrip: 7,
+        stripsPerBox: 2,
+        lowStockThreshold: 10
+      },
+      {
+        id: 'med-3',
+        name: 'Ibuprofen 400mg',
+        sellTablet: 1.00,
+        wholesaleTablet: 0.65,
+        stockTablets: 7,
+        tabletsPerStrip: 10,
+        stripsPerBox: 3,
+        lowStockThreshold: 15
+      },
+      {
+        id: 'med-4',
+        name: 'Omeprazole 20mg Caps',
+        sellTablet: 1.40,
+        wholesaleTablet: 0.95,
+        stockTablets: 42,
+        tabletsPerStrip: 14,
+        stripsPerBox: 2,
+        lowStockThreshold: 14
+      }
+    ];
+
+    const DEFAULT_CUSTOMERS = [
+      {
+        id: 'cust-1',
+        name: 'محمود أبو صافي',
+        phone: '0599123456',
+        payments: []
+      }
+    ];
+
+    let state = {
+      settings: { ...DEFAULT_SETTINGS },
+      inventory: [],
+      invoices: [],
+      customers: [],
+      notifications: [],
+      lastBackupAt: null,
+      backupBannerDismissed: false,
+      cart: [],
+      editingInvoiceDraft: null,
+      activeTab: 'home',
+      salesFilterMode: 'today'
+    };
+
+    const TAB_TITLES = {
+      home: 'الرئيسية',
+      pos: 'فاتورة جديدة',
+      inventory: 'المخزون',
+      sales: 'سجل المبيعات',
+      customers: 'العملاء والذمم',
+      notifications: 'الإشعارات'
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setupDynamicManifest();
+      loadFromStorage();
+      initDateFilterDefaults();
+      checkBackupReminder();
+      updateLiveDateTimeClock();
+      setInterval(updateLiveDateTimeClock, 30000);
+      resetInventoryForm();
+      renderAll();
+      switchTab('home');
+    });
+
+    // =====================================================
+    // Unit Conversion Helpers (Strip Default / Piece / Box)
+    // =====================================================
+    function getDefaultUnitForItem(item) {
+      if (!item) return 'strip';
+      const rawStrips = item.stripsPerBox !== undefined && item.stripsPerBox !== null ? Number(item.stripsPerBox) : 1;
+      return rawStrips > 0 ? 'strip' : 'tablet';
+    }
+
+    function getTabletsPerUnit(item, unit) {
+      const perStrip = Math.max(1, Number(item.tabletsPerStrip) || 1);
+      const rawStrips = item.stripsPerBox !== undefined && item.stripsPerBox !== null ? Number(item.stripsPerBox) : 1;
+      const effectiveStripsPerBox = rawStrips > 0 ? rawStrips : 1;
+      if (unit === 'strip') return perStrip;
+      if (unit === 'box') return perStrip * effectiveStripsPerBox;
+      return 1;
+    }
+
+    function getUnitSellPrice(item, unit) {
+      if (unit === 'strip' && Number(item.sellStrip) > 0) return Number(item.sellStrip);
+      if (unit === 'box' && Number(item.sellBox) > 0) return Number(item.sellBox);
+      return (Number(item.sellTablet) || 0) * getTabletsPerUnit(item, unit);
+    }
+
+    function getUnitWholesalePrice(item, unit) {
+      if (unit === 'strip' && Number(item.wholesaleStrip) > 0) return Number(item.wholesaleStrip);
+      if (unit === 'box' && Number(item.wholesaleBox) > 0) return Number(item.wholesaleBox);
+      return (Number(item.wholesaleTablet) || 0) * getTabletsPerUnit(item, unit);
+    }
+
+    function formatStockBreakdown(stockTablets, perStrip, stripsPerBox) {
+      const total = Math.max(0, Math.floor(Number(stockTablets) || 0));
+      const pStrip = Math.max(1, Number(perStrip) || 1);
+      const sBox = Number(stripsPerBox);
+      const hasStrips = isNaN(sBox) ? true : sBox > 0;
+      const perBox = hasStrips ? pStrip * Math.max(1, sBox) : pStrip;
+
+      if (perBox <= 1) {
+        return toEnglishDigits(`${total} حبة`);
+      }
+
+      const boxes = Math.floor(total / perBox);
+      const remAfterBoxes = total % perBox;
+
+      if (!hasStrips) {
+        const parts = [];
+        if (boxes > 0) parts.push(`${boxes} علبة`);
+        if (remAfterBoxes > 0) parts.push(`${remAfterBoxes} حبة`);
+        const equiv = parts.length > 0 ? ` (${parts.join(' و ')})` : '';
+        return toEnglishDigits(`${total} حبة${equiv}`);
+      }
+
+      const strips = pStrip > 1 ? Math.floor(remAfterBoxes / pStrip) : 0;
+      const pills = pStrip > 1 ? remAfterBoxes % pStrip : remAfterBoxes;
+      const parts = [];
+      if (boxes > 0) parts.push(`${boxes} علبة`);
+      if (strips > 0) parts.push(`${strips} شريط`);
+      if (pills > 0 && (boxes > 0 || strips > 0)) parts.push(`${pills} حبة`);
+      const equiv = parts.length > 0 ? ` (${parts.join(' و ')})` : '';
+      return toEnglishDigits(`${total} حبة${equiv}`);
+    }
+
+    function getReservedTabletsInCart(itemId) {
+      return state.cart
+        .filter((line) => line.itemId === itemId)
+        .reduce((sum, line) => sum + (Number(line.totalTablets) || 0), 0);
+    }
+
+    function getAvailableTabletsForSale(itemId) {
+      const item = state.inventory.find((i) => i.id === itemId);
+      if (!item) return 0;
+      return Math.max(0, (Number(item.stockTablets) || 0) - getReservedTabletsInCart(itemId));
+    }
+
+    // =====================================================
+    // 1) POS Logic & Validation
+    // =====================================================
+    function handlePosSearchInput() {
+      populatePosItemSelect((document.getElementById('pos-search')?.value || '').trim().toLowerCase());
+    }
+
+    function populatePosItemSelect(queryOverride = null) {
+      const select = document.getElementById('pos-item-select');
+      if (!select) return;
+      const prev = select.value;
+      const q = queryOverride !== null ? queryOverride : (document.getElementById('pos-search')?.value || '').trim().toLowerCase();
+
+      const matches = state.inventory.filter((i) => !q || (i.name || '').toLowerCase().includes(q));
+      select.innerHTML = '';
+
+      if (matches.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = q ? `صنف غير موجود في المخزون ("${q}")` : 'لا توجد أصناف في المخزون';
+        select.appendChild(opt);
+      } else {
+        matches.forEach((item) => {
+          const opt = document.createElement('option');
+          opt.value = item.id;
+          const avail = getAvailableTabletsForSale(item.id);
+          const defUnit = getDefaultUnitForItem(item);
+          const defPrice = getUnitSellPrice(item, defUnit);
+          opt.textContent = toEnglishDigits(`${item.name} — ${UNIT_LABELS[defUnit]}: ${formatNum(defPrice)} ₪ (متاح: ${avail} حبة)`);
+          select.appendChild(opt);
+        });
+        if (matches.some((m) => m.id === prev)) {
+          select.value = prev;
+        }
+      }
+
+      onPosSelectionChange();
+    }
+
+    function onPosSelectionChange() {
+      const itemId = document.getElementById('pos-item-select')?.value;
+      const item = state.inventory.find((i) => i.id === itemId);
+      const unitSelect = document.getElementById('pos-unit-select');
+      if (unitSelect) {
+        const defUnit = getDefaultUnitForItem(item);
+        const stripOption = unitSelect.querySelector('option[value="strip"]');
+        if (stripOption) {
+          stripOption.disabled = defUnit !== 'strip';
+        }
+        unitSelect.value = defUnit;
+      }
+      onPosUnitChanged();
+    }
+
+    function onPosUnitChanged() {
+      const itemId = document.getElementById('pos-item-select')?.value;
+      const item = state.inventory.find((i) => i.id === itemId);
+      const unitSelect = document.getElementById('pos-unit-select');
+      let unit = unitSelect?.value || getDefaultUnitForItem(item);
+      if (item && getDefaultUnitForItem(item) !== 'strip' && unit === 'strip') {
+        unit = 'tablet';
+        if (unitSelect) unitSelect.value = 'tablet';
+      }
+
+      const nameEl = document.getElementById('pos-selected-name');
+      const packInfoEl = document.getElementById('pos-selected-pack-info');
+      const stockBadgeEl = document.getElementById('pos-selected-stock-badge');
+      const sellInput = document.getElementById('pos-sell-price-input');
+      const wholesaleDisp = document.getElementById('pos-unit-wholesale-display');
+
+      if (!item) {
+        nameEl.textContent = 'صنف غير موجود في المخزون';
+        packInfoEl.textContent = 'يرجى اختيار صنف متوفر أو إضافته في المخزون';
+        stockBadgeEl.textContent = 'المتاح: 0 حبة';
+        sellInput.value = '';
+        wholesaleDisp.textContent = '0.00 ₪';
+        evaluatePosAlerts();
+        return;
+      }
+
+      const perStrip = Math.max(1, Number(item.tabletsPerStrip) || 1);
+      const rawStrips = item.stripsPerBox !== undefined && item.stripsPerBox !== null ? Number(item.stripsPerBox) : 1;
+      const hasStrips = rawStrips > 0;
+      const perBox = getTabletsPerUnit(item, 'box');
+      const availTablets = getAvailableTabletsForSale(item.id);
+
+      nameEl.textContent = item.name;
+      packInfoEl.textContent = hasStrips
+        ? toEnglishDigits(`شريط = ${perStrip} حبة • علبة = ${rawStrips} شريط (${perBox} حبة)`)
+        : toEnglishDigits(`علبة مباشرة = ${perBox} حبة`);
+      stockBadgeEl.textContent = formatStockBreakdown(availTablets, perStrip, rawStrips);
+      stockBadgeEl.className =
+        availTablets <= 0
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-100 text-rose-800'
+          : availTablets <= Number(item.lowStockThreshold ?? 10)
+          ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 text-amber-950'
+          : 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900';
+
+      sellInput.value = toEnglishDigits(getUnitSellPrice(item, unit).toFixed(2));
+      wholesaleDisp.textContent = formatIls(getUnitWholesalePrice(item, unit));
+
+      const chk = document.getElementById('confirm-below-wholesale-check');
+      if (chk) chk.checked = false;
+
+      evaluatePosAlerts();
+    }
+
+    function evaluatePosAlerts() {
+      const itemId = document.getElementById('pos-item-select')?.value;
+      const item = state.inventory.find((i) => i.id === itemId);
+      const unit = document.getElementById('pos-unit-select')?.value || 'tablet';
+      const qtyRaw = document.getElementById('pos-qty-input')?.value;
+      const sellRaw = document.getElementById('pos-sell-price-input')?.value;
+
+      const boxEl = document.getElementById('pos-alerts-box');
+      const invalidPriceEl = document.getElementById('alert-invalid-price');
+      const stockIssueEl = document.getElementById('alert-stock-issue');
+      const belowWholesaleEl = document.getElementById('alert-below-wholesale');
+      const belowWholesaleTextEl = document.getElementById('alert-below-wholesale-text');
+      const confirmChk = document.getElementById('confirm-below-wholesale-check');
+      const addBtn = document.getElementById('pos-add-to-cart-btn');
+
+      invalidPriceEl.classList.add('hidden');
+      stockIssueEl.classList.add('hidden');
+      belowWholesaleEl.classList.add('hidden');
+
+      let hardBlock = false;
+      let hasAnyAlert = false;
+
+      if (!item) {
+        stockIssueEl.textContent = 'تنبيه: الصنف غير موجود في المخزون أو لم يتم تحديده.';
+        stockIssueEl.classList.remove('hidden');
+        hardBlock = true;
+        hasAnyAlert = true;
+      }
+
+      const sellPrice = parseFloat(sellRaw);
+      if (sellRaw === '' || isNaN(sellPrice) || !isFinite(sellPrice) || sellPrice <= 0) {
+        invalidPriceEl.textContent = 'تنبيه: يرجى إدخال سعر بيع صحيح أكبر من 0.00 ₪.';
+        invalidPriceEl.classList.remove('hidden');
+        hardBlock = true;
+        hasAnyAlert = true;
+      }
+
+      const qty = parseInt(qtyRaw, 10);
+      if (item) {
+        const availTablets = getAvailableTabletsForSale(item.id);
+        const tabletsPerUnit = getTabletsPerUnit(item, unit);
+        const neededTablets = (isNaN(qty) || qty < 1 ? 1 : qty) * tabletsPerUnit;
+
+        if (isNaN(qty) || qty < 1) {
+          stockIssueEl.textContent = 'تنبيه: يرجى إدخال كمية صحيحة (1 أو أكثر).';
+          stockIssueEl.classList.remove('hidden');
+          hardBlock = true;
+          hasAnyAlert = true;
+        } else if (availTablets <= 0) {
+          stockIssueEl.textContent = toEnglishDigits(`تنبيه: الصنف "${item.name}" غير متوفر أو نفد رصيده (0 حبة).`);
+          stockIssueEl.classList.remove('hidden');
+          hardBlock = true;
+          hasAnyAlert = true;
+        } else if (neededTablets > availTablets) {
+          stockIssueEl.textContent = toEnglishDigits(`تنبيه: المطلوب (${neededTablets} حبة / ${qty} ${UNIT_LABELS[unit]}) أكبر من المتوفر (${availTablets} حبة).`);
+          stockIssueEl.classList.remove('hidden');
+          hardBlock = true;
+          hasAnyAlert = true;
+        }
+
+        const unitWholesale = getUnitWholesalePrice(item, unit);
+        if (!isNaN(sellPrice) && sellPrice > 0 && sellPrice < unitWholesale - 0.0001) {
+          belowWholesaleTextEl.textContent = toEnglishDigits(`تنبيه: سعر البيع (${formatIls(sellPrice)}) أقل من سعر جملة ${UNIT_LABELS[unit]} (${formatIls(unitWholesale)}).`);
+          belowWholesaleEl.classList.remove('hidden');
+          hasAnyAlert = true;
+          if (!confirmChk?.checked) {
+            hardBlock = true;
+          }
+        }
+      }
+
+      boxEl.classList.toggle('hidden', !hasAnyAlert);
+      addBtn.disabled = hardBlock;
+    }
+
+    function addItemToCurrentInvoice() {
+      evaluatePosAlerts();
+      if (document.getElementById('pos-add-to-cart-btn')?.disabled) {
+        showToast('يرجى مراجعة التنبيهات قبل الإضافة.', 'warn');
+        return;
+      }
+
+      const itemId = document.getElementById('pos-item-select').value;
+      const item = state.inventory.find((i) => i.id === itemId);
+      const unit = document.getElementById('pos-unit-select').value;
+      const qty = parseInt(document.getElementById('pos-qty-input').value, 10);
+      const sellPrice = parseFloat(document.getElementById('pos-sell-price-input').value);
+      const wholesalePrice = getUnitWholesalePrice(item, unit);
+      const tabletsPerUnit = getTabletsPerUnit(item, unit);
+      const totalTablets = qty * tabletsPerUnit;
+
+      state.cart.push({
+        lineId: `line-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        itemId: item.id,
+        name: item.name,
+        unit,
+        unitLabel: UNIT_LABELS[unit],
+        qty,
+        tabletsPerUnit,
+        totalTablets,
+        sellPrice,
+        wholesalePrice,
+        lineTotal: sellPrice * qty,
+        lineProfit: (sellPrice - wholesalePrice) * qty
+      });
+
+      document.getElementById('pos-qty-input').value = 1;
+      if (document.getElementById('confirm-below-wholesale-check')) {
+        document.getElementById('confirm-below-wholesale-check').checked = false;
+      }
+
+      populatePosItemSelect();
+      renderCurrentCart();
+      showToast(`تمت إضافة ${qty} ${UNIT_LABELS[unit]} من "${item.name}".`, 'ok');
+    }
+
+    function removeCartLine(lineId) {
+      state.cart = state.cart.filter((c) => c.lineId !== lineId);
+      populatePosItemSelect();
+      renderCurrentCart();
+    }
+
+    function clearCurrentInvoice() {
+      state.cart = [];
+      populatePosItemSelect();
+      renderCurrentCart();
+      showToast('تم تفريغ الفاتورة.', 'ok');
+    }
+
+    function renderCurrentCart() {
+      const listEl = document.getElementById('pos-cart-list');
+      const totalEl = document.getElementById('pos-cart-total');
+      const profitEl = document.getElementById('pos-cart-profit');
+      const saveBtn = document.getElementById('pos-save-invoice-btn');
+      const clearBtn = document.getElementById('pos-clear-cart-btn');
+
+      if (state.cart.length === 0) {
+        listEl.innerHTML = `<p class="text-center py-8 text-xs sm:text-sm text-slate-400 font-semibold">لا توجد أصناف في الفاتورة حتى الآن</p>`;
+        totalEl.textContent = formatIls(0);
+        profitEl.textContent = formatIls(0);
+        saveBtn.disabled = true;
+        clearBtn.classList.add('hidden');
+        return;
+      }
+
+      clearBtn.classList.remove('hidden');
+      saveBtn.disabled = false;
+
+      let total = 0;
+      let profit = 0;
+
+      listEl.innerHTML = state.cart
+        .map((line) => {
+          total += line.lineTotal;
+          profit += line.lineProfit;
+          const isBelowWholesale = line.sellPrice < line.wholesalePrice - 0.0001;
+
+          return `
+            <div class="rounded-xl border ${isBelowWholesale ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-slate-50'} p-3 space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(line.name)}</p>
+                  <p class="text-xs text-slate-600">
+                    ${toEnglishDigits(line.qty)} <strong>${line.unitLabel}</strong> (${toEnglishDigits(line.totalTablets)} حبة) × <strong>${formatNum(line.sellPrice)} ₪</strong>
+                  </p>
+                  ${isBelowWholesale ? `<p class="text-[11px] font-bold text-amber-900">أقل من الجملة (${formatNum(line.wholesalePrice)} ₪)</p>` : ''}
+                </div>
+                <button
+                  type="button"
+                  onclick="removeCartLine('${line.lineId}')"
+                  class="text-xs font-bold text-rose-700 hover:bg-rose-100 px-2 py-1 rounded-lg cursor-pointer shrink-0"
+                >
+                  حذف
+                </button>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-1 border-t border-slate-200/70">
+                <span class="font-bold text-emerald-700">ربح: ${formatIls(line.lineProfit)}</span>
+                <span class="text-sm font-extrabold text-slate-900">${formatIls(line.lineTotal)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      totalEl.textContent = formatIls(total);
+      profitEl.textContent = formatIls(profit);
+    }
+
+    function onPaymentMethodChanged() {
+      const method = document.getElementById('pos-payment-method')?.value;
+      const box = document.getElementById('credit-customer-box');
+      if (box) box.classList.toggle('hidden', method !== 'credit');
+      if (method === 'credit') populateCreditCustomerSelect();
+    }
+
+    function populateCreditCustomerSelect() {
+      const sel = document.getElementById('pos-customer-select');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = '<option value="__new__">+ عميل جديد (أدخل الاسم والجوال أدناه)</option>';
+      state.customers.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = toEnglishDigits(`${c.name} (${c.phone || 'بدون رقم'}) — رصيد: ${formatNum(getCustomerBalance(c.id))} ₪`);
+        sel.appendChild(opt);
+      });
+      if (prev && Array.from(sel.options).some((o) => o.value === prev)) {
+        sel.value = prev;
+      }
+      onCreditCustomerSelectChange();
+    }
+
+    function onCreditCustomerSelectChange() {
+      const val = document.getElementById('pos-customer-select')?.value;
+      const fields = document.getElementById('new-credit-customer-fields');
+      if (fields) fields.classList.toggle('hidden', val !== '__new__');
+    }
+
+    function saveCurrentInvoice() {
+      if (state.cart.length === 0) return;
+
+      for (const line of state.cart) {
+        const invItem = state.inventory.find((i) => i.id === line.itemId);
+        if (!invItem || Number(invItem.stockTablets) < Number(line.totalTablets)) {
+          showToast(`الكمية المتوفرة للصنف "${line.name}" لا تكفي.`, 'err');
+          return;
+        }
+      }
+
+      const paymentMethod = document.getElementById('pos-payment-method').value;
+      let customerId = null;
+      let customerName = null;
+
+      if (paymentMethod === 'credit') {
+        const chosen = document.getElementById('pos-customer-select').value;
+        if (chosen === '__new__') {
+          const name = (document.getElementById('pos-new-customer-name').value || '').trim();
+          const phone = toEnglishDigits((document.getElementById('pos-new-customer-phone').value || '').trim());
+          if (!name) {
+            showToast('يرجى إدخال اسم العميل للفاتورة الآجلة.', 'warn');
+            return;
+          }
+          const newCust = {
+            id: `cust-${Date.now()}`,
+            name,
+            phone,
+            payments: []
+          };
+          state.customers.unshift(newCust);
+          persistCustomers();
+          customerId = newCust.id;
+          customerName = newCust.name;
+          document.getElementById('pos-new-customer-name').value = '';
+          document.getElementById('pos-new-customer-phone').value = '';
+        } else {
+          const existingCust = state.customers.find((c) => c.id === chosen);
+          if (!existingCust) {
+            showToast('يرجى اختيار عميل صحيح.', 'warn');
+            return;
+          }
+          customerId = existingCust.id;
+          customerName = existingCust.name;
+        }
+      }
+
+      let total = 0;
+      let profit = 0;
+      let hasBelowWholesale = false;
+
+      state.cart.forEach((line) => {
+        const invItem = state.inventory.find((i) => i.id === line.itemId);
+        invItem.stockTablets = Math.max(0, Number(invItem.stockTablets) - Number(line.totalTablets));
+        total += Number(line.lineTotal) || 0;
+        profit += Number(line.lineProfit) || 0;
+        if (line.sellPrice < line.wholesalePrice - 0.0001) {
+          hasBelowWholesale = true;
+        }
+      });
+
+      const nextNum = state.invoices.reduce((maxN, inv) => Math.max(maxN, Number(inv.number) || 100), 100) + 1;
+      const now = new Date();
+      const invoice = {
+        id: `inv-${Date.now()}`,
+        number: nextNum,
+        createdAt: now.toISOString(),
+        dateKey: getTodayIsoKey(now),
+        pharmacyName: state.settings.pharmacyName,
+        pharmacistName: state.settings.pharmacistName,
+        paymentMethod,
+        paymentLabel: PAYMENT_LABELS[paymentMethod] || paymentMethod,
+        customerId,
+        customerName,
+        items: structuredClone(state.cart),
+        total,
+        profit
+      };
+
+      state.invoices.unshift(invoice);
+      state.cart = [];
+
+      if (hasBelowWholesale) {
+        pushNotification(
+          'price',
+          `بيع بأقل من الجملة — فاتورة #${invoice.number}`,
+          `تم حفظ الفاتورة #${invoice.number} بتأكيد الصيدلي مع وجود بند أقل من الجملة (الإجمالي: ${formatIls(invoice.total)}).`
+        );
+      }
+
+      state.inventory.forEach((item) => {
+        if (Number(item.stockTablets) <= Number(item.lowStockThreshold ?? 10)) {
+          pushNotification(
+            'stock',
+            `تنبيه مخزون منخفض — ${item.name}`,
+            `الرصيد الحالي للصنف "${item.name}" هو ${item.stockTablets} حبة (الحد الأدنى: ${item.lowStockThreshold ?? 10} حبة).`
+          );
+        }
+      });
+
+      persistInventory();
+      persistInvoices();
+      renderAll();
+      showToast(`تم حفظ الفاتورة #${invoice.number} (${invoice.paymentLabel}).`, 'ok');
+    }
+
+    // =====================================================
+    // 2) Inventory CRUD & Smart Packaging / Auto-Price (Strip-First)
+    // =====================================================
+    let lastEditedPriceSource = { sell: 'strip', wholesale: 'strip' };
+
+    function getFormPackagingCounts() {
+      const stripsRaw = parseInt(document.getElementById('inv-strips-per-box')?.value, 10);
+      const tabsRaw = parseInt(document.getElementById('inv-tabs-per-strip')?.value, 10);
+      const stripsPerBox = isNaN(stripsRaw) || stripsRaw < 0 ? 0 : stripsRaw;
+      const pillsPerStrip = isNaN(tabsRaw) || tabsRaw < 1 ? 1 : tabsRaw;
+      const effectiveStrips = stripsPerBox > 0 ? stripsPerBox : 1;
+      const pillsPerBox = pillsPerStrip * effectiveStrips;
+      return { stripsPerBox, pillsPerStrip, pillsPerBox };
+    }
+
+    function updateInvPackagingSummaryBadge() {
+      const { stripsPerBox, pillsPerStrip, pillsPerBox } = getFormPackagingCounts();
+      const badge = document.getElementById('inv-pack-summary-badge');
+      const stripSellInput = document.getElementById('inv-sell-strip');
+      const stripWhInput = document.getElementById('inv-wholesale-strip');
+      const stockUnitSelect = document.getElementById('inv-stock-unit');
+
+      if (stripsPerBox === 0) {
+        if (badge) badge.textContent = toEnglishDigits(`1 علبة = ${pillsPerBox} حبة (بلا أشرطة)`);
+        if (stripSellInput) {
+          stripSellInput.disabled = true;
+          stripSellInput.required = false;
+        }
+        if (stripWhInput) {
+          stripWhInput.disabled = true;
+          stripWhInput.required = false;
+        }
+        if (stockUnitSelect) {
+          const stripOpt = stockUnitSelect.querySelector('option[value="strip"]');
+          if (stripOpt) stripOpt.disabled = true;
+          if (stockUnitSelect.value === 'strip') stockUnitSelect.value = 'tablet';
+        }
+        if (lastEditedPriceSource.sell === 'strip') lastEditedPriceSource.sell = 'tablet';
+        if (lastEditedPriceSource.wholesale === 'strip') lastEditedPriceSource.wholesale = 'tablet';
+      } else {
+        if (badge) badge.textContent = toEnglishDigits(`1 علبة = ${stripsPerBox} شريط = ${pillsPerBox} حبة`);
+        if (stripSellInput) {
+          stripSellInput.disabled = false;
+          stripSellInput.required = true;
+        }
+        if (stripWhInput) {
+          stripWhInput.disabled = false;
+          stripWhInput.required = true;
+        }
+        if (stockUnitSelect) {
+          const stripOpt = stockUnitSelect.querySelector('option[value="strip"]');
+          if (stripOpt) stripOpt.disabled = false;
+        }
+      }
+      updateInvStockPreview();
+      updateInvProfitPreview();
+    }
+
+    function onInvPackagingChanged() {
+      updateInvPackagingSummaryBadge();
+      if (lastEditedPriceSource.sell) {
+        onInvPriceInput('sell', lastEditedPriceSource.sell, true);
+      }
+      if (lastEditedPriceSource.wholesale) {
+        onInvPriceInput('wholesale', lastEditedPriceSource.wholesale, true);
+      }
+      updateInvProfitPreview();
+    }
+
+    function onInvPriceInput(kind, sourceUnit, fromPackagingChange = false) {
+      if (!fromPackagingChange) {
+        lastEditedPriceSource[kind] = sourceUnit;
+      }
+
+      const prefix = kind === 'sell' ? 'inv-sell' : 'inv-wholesale';
+      const tabletEl = document.getElementById(`${prefix}-tablet`);
+      const stripEl = document.getElementById(`${prefix}-strip`);
+      const boxEl = document.getElementById(`${prefix}-box`);
+      if (!tabletEl || !stripEl || !boxEl) return;
+
+      const { stripsPerBox, pillsPerStrip, pillsPerBox } = getFormPackagingCounts();
+      const hasStrips = stripsPerBox > 0;
+
+      const rawVal = parseFloat(
+        sourceUnit === 'tablet' ? tabletEl.value : sourceUnit === 'strip' ? stripEl.value : boxEl.value
+      );
+
+      if (isNaN(rawVal) || rawVal <= 0) {
+        if (!fromPackagingChange) {
+          if (sourceUnit !== 'tablet') tabletEl.value = '';
+          if (sourceUnit !== 'strip') stripEl.value = '';
+          if (sourceUnit !== 'box') boxEl.value = '';
+        }
+        updateInvProfitPreview();
+        return;
+      }
+
+      let pillPrice = 0;
+      let stripPrice = 0;
+      let boxPrice = 0;
+
+      if (sourceUnit === 'strip' && hasStrips) {
+        stripPrice = rawVal;
+        pillPrice = pillsPerStrip > 0 ? stripPrice / pillsPerStrip : stripPrice;
+        boxPrice = stripPrice * stripsPerBox;
+      } else if (sourceUnit === 'box') {
+        boxPrice = rawVal;
+        stripPrice = hasStrips ? boxPrice / stripsPerBox : 0;
+        pillPrice = pillsPerBox > 0 ? boxPrice / pillsPerBox : boxPrice;
+      } else {
+        pillPrice = rawVal;
+        stripPrice = hasStrips ? pillPrice * pillsPerStrip : 0;
+        boxPrice = pillPrice * pillsPerBox;
+      }
+
+      if (sourceUnit !== 'tablet') {
+        tabletEl.value = toEnglishDigits(pillPrice.toFixed(2));
+      }
+      if (sourceUnit !== 'strip') {
+        stripEl.value = hasStrips ? toEnglishDigits(stripPrice.toFixed(2)) : '';
+      }
+      if (sourceUnit !== 'box') {
+        boxEl.value = toEnglishDigits(boxPrice.toFixed(2));
+      }
+
+      updateInvProfitPreview();
+    }
+
+    function updateInvProfitPreview() {
+      const el = document.getElementById('inv-profit-margin-preview');
+      if (!el) return;
+      const { stripsPerBox } = getFormPackagingCounts();
+      const sellStrip = parseFloat(document.getElementById('inv-sell-strip')?.value) || 0;
+      const whStrip = parseFloat(document.getElementById('inv-wholesale-strip')?.value) || 0;
+      const sellTab = parseFloat(document.getElementById('inv-sell-tablet')?.value) || 0;
+      const whTab = parseFloat(document.getElementById('inv-wholesale-tablet')?.value) || 0;
+      const sellBox = parseFloat(document.getElementById('inv-sell-box')?.value) || 0;
+      const whBox = parseFloat(document.getElementById('inv-wholesale-box')?.value) || 0;
+
+      const profitStrip = sellStrip - whStrip;
+      const profitTab = sellTab - whTab;
+      const profitBox = sellBox - whBox;
+
+      if (stripsPerBox > 0) {
+        el.textContent = toEnglishDigits(
+          `هامش الربح التلقائي: شريط ${formatNum(profitStrip)} ₪ • حبة ${formatNum(profitTab)} ₪ • علبة ${formatNum(profitBox)} ₪`
+        );
+      } else {
+        el.textContent = toEnglishDigits(
+          `هامش الربح التلقائي: حبة ${formatNum(profitTab)} ₪ • علبة ${formatNum(profitBox)} ₪`
+        );
+      }
+    }
+
+    function computeFormTotalStockTablets() {
+      const qty = parseInt(document.getElementById('inv-stock-qty')?.value, 10);
+      const unit = document.getElementById('inv-stock-unit')?.value || 'strip';
+      if (isNaN(qty) || qty < 0) return 0;
+      const { pillsPerStrip, pillsPerBox } = getFormPackagingCounts();
+      if (unit === 'strip') return qty * pillsPerStrip;
+      if (unit === 'box') return qty * pillsPerBox;
+      return qty;
+    }
+
+    function updateInvStockPreview() {
+      const previewEl = document.getElementById('inv-stock-equiv-preview');
+      if (!previewEl) return;
+      const totalTabs = computeFormTotalStockTablets();
+      const { stripsPerBox, pillsPerStrip } = getFormPackagingCounts();
+      previewEl.textContent = `إجمالي الحبات في المخزون: ${formatStockBreakdown(totalTabs, pillsPerStrip, stripsPerBox)}`;
+    }
+
+    function handleSaveInventoryItem(e) {
+      e.preventDefault();
+
+      const id = document.getElementById('inv-item-id').value;
+      const name = (document.getElementById('inv-name').value || '').trim();
+      const sellTablet = parseFloat(document.getElementById('inv-sell-tablet').value);
+      const sellStrip = parseFloat(document.getElementById('inv-sell-strip').value) || 0;
+      const sellBox = parseFloat(document.getElementById('inv-sell-box').value) || 0;
+      const wholesaleTablet = parseFloat(document.getElementById('inv-wholesale-tablet').value);
+      const wholesaleStrip = parseFloat(document.getElementById('inv-wholesale-strip').value) || 0;
+      const wholesaleBox = parseFloat(document.getElementById('inv-wholesale-box').value) || 0;
+
+      const stockQtyRaw = parseInt(document.getElementById('inv-stock-qty').value, 10);
+      const stockTablets = computeFormTotalStockTablets();
+      const { stripsPerBox, pillsPerStrip } = getFormPackagingCounts();
+      const lowStockThreshold = parseInt(document.getElementById('inv-low-threshold').value, 10);
+
+      if (
+        !name ||
+        isNaN(sellTablet) || sellTablet <= 0 ||
+        isNaN(wholesaleTablet) || wholesaleTablet <= 0 ||
+        isNaN(stockQtyRaw) || stockQtyRaw < 0 ||
+        isNaN(pillsPerStrip) || pillsPerStrip < 1 ||
+        isNaN(stripsPerBox) || stripsPerBox < 0 ||
+        isNaN(lowStockThreshold) || lowStockThreshold < 0
+      ) {
+        showToast('يرجى التحقق من صحة جميع بيانات الصنف.', 'warn');
+        return;
+      }
+
+      if (id) {
+        const item = state.inventory.find((i) => i.id === id);
+        if (item) {
+          item.name = name;
+          item.sellTablet = sellTablet;
+          item.sellStrip = sellStrip;
+          item.sellBox = sellBox;
+          item.wholesaleTablet = wholesaleTablet;
+          item.wholesaleStrip = wholesaleStrip;
+          item.wholesaleBox = wholesaleBox;
+          item.stockTablets = stockTablets;
+          item.tabletsPerStrip = pillsPerStrip;
+          item.stripsPerBox = stripsPerBox;
+          item.lowStockThreshold = lowStockThreshold;
+          showToast('تم تحديث بيانات الصنف.', 'ok');
+        }
+      } else {
+        state.inventory.unshift({
+          id: `med-${Date.now()}`,
+          name,
+          sellTablet,
+          sellStrip,
+          sellBox,
+          wholesaleTablet,
+          wholesaleStrip,
+          wholesaleBox,
+          stockTablets,
+          tabletsPerStrip: pillsPerStrip,
+          stripsPerBox,
+          lowStockThreshold
+        });
+        showToast('تمت إضافة الصنف إلى المخزون.', 'ok');
+      }
+
+      persistInventory();
+      resetInventoryForm();
+      renderAll();
+    }
+
+    function startEditInventoryItem(id) {
+      const item = state.inventory.find((i) => i.id === id);
+      if (!item) return;
+
+      const perStrip = Math.max(1, Number(item.tabletsPerStrip) || 10);
+      const sBox = item.stripsPerBox !== undefined && item.stripsPerBox !== null ? Number(item.stripsPerBox) : 3;
+
+      document.getElementById('inv-item-id').value = item.id;
+      document.getElementById('inv-name').value = item.name;
+      document.getElementById('inv-strips-per-box').value = toEnglishDigits(sBox);
+      document.getElementById('inv-tabs-per-strip').value = toEnglishDigits(perStrip);
+
+      updateInvPackagingSummaryBadge();
+
+      document.getElementById('inv-sell-tablet').value = toEnglishDigits((Number(item.sellTablet) || 0).toFixed(2));
+      document.getElementById('inv-sell-strip').value =
+        sBox > 0 ? toEnglishDigits(getUnitSellPrice(item, 'strip').toFixed(2)) : '';
+      document.getElementById('inv-sell-box').value = toEnglishDigits(getUnitSellPrice(item, 'box').toFixed(2));
+
+      document.getElementById('inv-wholesale-tablet').value = toEnglishDigits((Number(item.wholesaleTablet) || 0).toFixed(2));
+      document.getElementById('inv-wholesale-strip').value =
+        sBox > 0 ? toEnglishDigits(getUnitWholesalePrice(item, 'strip').toFixed(2)) : '';
+      document.getElementById('inv-wholesale-box').value = toEnglishDigits(getUnitWholesalePrice(item, 'box').toFixed(2));
+
+      lastEditedPriceSource = sBox > 0 ? { sell: 'strip', wholesale: 'strip' } : { sell: 'tablet', wholesale: 'tablet' };
+
+      if (sBox > 0 && Number(item.stockTablets) % perStrip === 0) {
+        document.getElementById('inv-stock-unit').value = 'strip';
+        document.getElementById('inv-stock-qty').value = toEnglishDigits(Math.floor(Number(item.stockTablets) / perStrip));
+      } else {
+        document.getElementById('inv-stock-unit').value = 'tablet';
+        document.getElementById('inv-stock-qty').value = toEnglishDigits(item.stockTablets);
+      }
+      document.getElementById('inv-low-threshold').value = toEnglishDigits(item.lowStockThreshold ?? 10);
+      updateInvStockPreview();
+      updateInvProfitPreview();
+
+      document.getElementById('inv-form-title').textContent = 'تعديل صنف في المخزون';
+      document.getElementById('inv-submit-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('inv-cancel-edit-btn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function deleteInventoryItem(id) {
+      const idx = state.inventory.findIndex((i) => i.id === id);
+      if (idx === -1) return;
+      const removed = state.inventory[idx];
+      state.inventory.splice(idx, 1);
+      persistInventory();
+      renderAll();
+      showToast(`تم حذف الصنف "${removed.name}".`, 'ok');
+    }
+
+    function resetInventoryForm() {
+      document.getElementById('inventory-form').reset();
+      document.getElementById('inv-item-id').value = '';
+      document.getElementById('inv-tabs-per-strip').value = 10;
+      document.getElementById('inv-strips-per-box').value = 3;
+      document.getElementById('inv-stock-unit').value = 'strip';
+      document.getElementById('inv-low-threshold').value = 10;
+      lastEditedPriceSource = { sell: 'strip', wholesale: 'strip' };
+      updateInvPackagingSummaryBadge();
+      document.getElementById('inv-form-title').textContent = 'إضافة صنف جديد للمخزون';
+      document.getElementById('inv-submit-btn').textContent = 'حفظ الصنف في المخزون';
+      document.getElementById('inv-cancel-edit-btn').classList.add('hidden');
+    }
+
+    function renderInventoryList() {
+      const listEl = document.getElementById('inventory-list');
+      const q = (document.getElementById('inv-search')?.value || '').trim().toLowerCase();
+
+      const filtered = state.inventory.filter((item) => !q || (item.name || '').toLowerCase().includes(q));
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<p class="text-center py-8 text-sm text-slate-400 font-semibold">لا توجد أصناف مطابقة</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const stock = Number(item.stockTablets) || 0;
+          const threshold = Number(item.lowStockThreshold ?? 10);
+          const perStrip = Math.max(1, Number(item.tabletsPerStrip) || 1);
+          const rawStrips = item.stripsPerBox !== undefined && item.stripsPerBox !== null ? Number(item.stripsPerBox) : 1;
+          const hasStrips = rawStrips > 0;
+          const perBox = getTabletsPerUnit(item, 'box');
+          const stockText = formatStockBreakdown(stock, perStrip, rawStrips);
+
+          const isOut = stock <= 0;
+          const isLow = !isOut && stock <= threshold;
+          const badge = isOut
+            ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-rose-100 text-rose-800">نفد (${stockText})</span>`
+            : isLow
+            ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-950">منخفض (${stockText})</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-900">${stockText}</span>`;
+
+          const stripSellText = hasStrips ? `<span>شريط: <strong class="text-teal-800">${formatIls(getUnitSellPrice(item, 'strip'))}</strong></span>` : '';
+          const boxSellText = `<span>علبة: <strong class="text-teal-800">${formatIls(getUnitSellPrice(item, 'box'))}</strong></span>`;
+          const wholesaleInfoText = hasStrips
+            ? `<span>تكلفة شريط: <strong class="text-amber-900">${formatIls(getUnitWholesalePrice(item, 'strip'))}</strong> (حبة: ${formatIls(item.wholesaleTablet)})</span>`
+            : `<span>تكلفة حبة: <strong class="text-amber-900">${formatIls(item.wholesaleTablet)}</strong></span>`;
+          const packSpecText = hasStrips
+            ? `<span>التعبئة: <strong>${toEnglishDigits(rawStrips)}</strong> شريط × <strong>${toEnglishDigits(perStrip)}</strong> حبة (${toEnglishDigits(perBox)})</span>`
+            : `<span>التعبئة: علبة مباشرة <strong>${toEnglishDigits(perBox)}</strong> حبة</span>`;
+
+          return `
+            <div class="rounded-xl border border-slate-200/90 p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-2">
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(item.name)}</h3>
+                  ${badge}
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                  ${stripSellText}
+                  <span>حبة: <strong class="text-teal-800">${formatIls(item.sellTablet)}</strong></span>
+                  ${boxSellText}
+                  ${wholesaleInfoText}
+                  ${packSpecText}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 self-end sm:self-center shrink-0">
+                <button
+                  type="button"
+                  onclick="startEditInventoryItem('${item.id}')"
+                  class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold cursor-pointer"
+                >
+                  تعديل
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteInventoryItem('${item.id}')"
+                  class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer"
+                >
+                  حذف
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // =====================================================
+    // 3) Sales History, Date Filtering & Cashboxes
+    // =====================================================
+    function initDateFilterDefaults() {
+      const todayIso = getTodayIsoKey();
+      const singleEl = document.getElementById('sales-single-date');
+      const fromEl = document.getElementById('sales-range-from');
+      const toEl = document.getElementById('sales-range-to');
+      if (singleEl && !singleEl.value) singleEl.value = todayIso;
+      if (fromEl && !fromEl.value) fromEl.value = todayIso;
+      if (toEl && !toEl.value) toEl.value = todayIso;
+      updateSalesFilterButtonsUi();
+    }
+
+    function setSalesFilterMode(mode) {
+      state.salesFilterMode = mode;
+      updateSalesFilterButtonsUi();
+      renderSalesAndCashboxes();
+    }
+
+    function updateSalesFilterButtonsUi() {
+      const mode = state.salesFilterMode;
+      ['today', 'single', 'range', 'all'].forEach((m) => {
+        const btn = document.getElementById(`filter-mode-${m}`);
+        if (!btn) return;
+        btn.className =
+          m === mode
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-[#0F2922] text-white'
+            : 'px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+
+      document.getElementById('sales-filter-single-box')?.classList.toggle('hidden', mode !== 'single');
+      document.getElementById('sales-filter-range-box')?.classList.toggle('hidden', mode !== 'range');
+    }
+
+    function doesDateKeyMatchFilter(dateKey) {
+      const mode = state.salesFilterMode;
+      if (mode === 'all') return true;
+      if (mode === 'today') return dateKey === getTodayIsoKey();
+      if (mode === 'single') {
+        const target = document.getElementById('sales-single-date')?.value || getTodayIsoKey();
+        return dateKey === target;
+      }
+      if (mode === 'range') {
+        const from = document.getElementById('sales-range-from')?.value || '0000-00-00';
+        const to = document.getElementById('sales-range-to')?.value || '9999-12-31';
+        return dateKey >= from && dateKey <= to;
+      }
+      return true;
+    }
+
+    function getActiveFilterPeriodLabel() {
+      const mode = state.salesFilterMode;
+      if (mode === 'today') return `اليوم (${formatDisplayDate(new Date())})`;
+      if (mode === 'single') {
+        const raw = document.getElementById('sales-single-date')?.value;
+        return raw ? `تاريخ ${formatDisplayDate(raw)}` : `اليوم (${formatDisplayDate(new Date())})`;
+      }
+      if (mode === 'range') {
+        const f = document.getElementById('sales-range-from')?.value;
+        const t = document.getElementById('sales-range-to')?.value;
+        return `من ${f ? formatDisplayDate(f) : '—'} إلى ${t ? formatDisplayDate(t) : '—'}`;
+      }
+      return 'جميع الفترات';
+    }
+
+    function renderSalesAndCashboxes() {
+      const periodLabel = getActiveFilterPeriodLabel();
+      const filteredInvoices = state.invoices.filter((i) => doesDateKeyMatchFilter(i.dateKey));
+
+      let periodTotal = 0;
+      let periodProfit = 0;
+      const boxTotals = {
+        cash: 0,
+        palpay: 0,
+        jawwalpay: 0,
+        bop: 0,
+        credit: 0
+      };
+
+      filteredInvoices.forEach((inv) => {
+        const amt = Number(inv.total) || 0;
+        periodTotal += amt;
+        periodProfit += Number(inv.profit) || 0;
+        const m = inv.paymentMethod || 'cash';
+        boxTotals[m] = (boxTotals[m] || 0) + amt;
+      });
+
+      state.customers.forEach((cust) => {
+        (cust.payments || []).forEach((pay) => {
+          if (doesDateKeyMatchFilter(pay.dateKey)) {
+            const cb = pay.cashbox || 'cash';
+            boxTotals[cb] = (boxTotals[cb] || 0) + (Number(pay.amount) || 0);
+          }
+        });
+      });
+
+      document.getElementById('sales-period-total-label').textContent = `إجمالي المبيعات (${periodLabel})`;
+      document.getElementById('sales-period-count-label').textContent = `عدد الفواتير (${periodLabel})`;
+      document.getElementById('sales-period-profit-label').textContent = `الربح التقديري (${periodLabel})`;
+      document.getElementById('cashboxes-period-title').textContent = `صناديق الدفع (${periodLabel} — ILS)`;
+      document.getElementById('sales-filter-summary-badge').textContent = periodLabel;
+
+      document.getElementById('sales-today-total').textContent = formatIls(periodTotal);
+      document.getElementById('sales-today-count').textContent = toEnglishDigits(filteredInvoices.length);
+      document.getElementById('sales-today-profit').textContent = formatIls(periodProfit);
+
+      const totalBoxesPeriod =
+        (boxTotals.cash || 0) +
+        (boxTotals.palpay || 0) +
+        (boxTotals.jawwalpay || 0) +
+        (boxTotals.bop || 0) +
+        (boxTotals.credit || 0);
+
+      const boxDefs = [
+        { key: 'cash', label: 'نقدي', val: boxTotals.cash || 0, cls: 'bg-emerald-50/70 border-emerald-200/80 text-emerald-950' },
+        { key: 'palpay', label: 'بال باي', val: boxTotals.palpay || 0, cls: 'bg-sky-50/70 border-sky-200/80 text-sky-950' },
+        { key: 'jawwalpay', label: 'جوال باي', val: boxTotals.jawwalpay || 0, cls: 'bg-teal-50/70 border-teal-200/80 text-teal-950' },
+        { key: 'bop', label: 'بنك فلسطين', val: boxTotals.bop || 0, cls: 'bg-indigo-50/70 border-indigo-200/80 text-indigo-950' },
+        { key: 'credit', label: 'آجل', val: boxTotals.credit || 0, cls: 'bg-amber-50/70 border-amber-200/80 text-amber-950' },
+        { key: 'total', label: 'إجمالي الصناديق', val: totalBoxesPeriod, cls: 'bg-[#0F2922] border-[#1E4A3E] text-white' }
+      ];
+
+      document.getElementById('cashboxes-grid').innerHTML = boxDefs
+        .map(
+          (b) => `
+          <div class="rounded-xl border ${b.cls} p-3">
+            <span class="block text-xs font-bold opacity-85">${b.label}</span>
+            <span class="block text-base font-extrabold mt-1">${formatIls(b.val)}</span>
+          </div>
+        `
+        )
+        .join('');
+
+      const listEl = document.getElementById('sales-history-list');
+      if (filteredInvoices.length === 0) {
+        listEl.innerHTML = `<p class="text-center py-8 text-sm text-slate-400 font-semibold">لا توجد فواتير مسجلة ضمن الفترة المحددة</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredInvoices
+        .map((inv) => {
+          const itemsText = (inv.items || [])
+            .map((l) => `${l.name} (${toEnglishDigits(l.qty)} ${l.unitLabel} × ${formatNum(l.sellPrice)} ₪)`)
+            .join(' • ');
+
+          return `
+            <div class="rounded-xl border border-slate-200/90 bg-white p-4 space-y-2.5">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center flex-wrap gap-2">
+                    <span class="text-sm sm:text-base font-extrabold text-slate-900">فاتورة #${toEnglishDigits(inv.number)}</span>
+                    <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-teal-50 text-teal-900">${escapeHtml(inv.paymentLabel || PAYMENT_LABELS[inv.paymentMethod] || '')}</span>
+                    ${inv.customerName ? `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-950">العميل: ${escapeHtml(inv.customerName)}</span>` : ''}
+                    ${inv.editedAt ? `<span class="px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-800">معدّلة (${formatDateTime(inv.editedAt)})</span>` : ''}
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1 font-medium">
+                    التاريخ والوقت: <strong class="text-slate-900">${formatDateTime(inv.createdAt)}</strong> • ${escapeHtml(inv.pharmacistName || state.settings.pharmacistName)}
+                  </p>
+                  ${inv.editNote ? `<p class="text-xs text-indigo-800 mt-0.5 font-semibold">ملاحظة: ${escapeHtml(inv.editNote)}</p>` : ''}
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-start">
+                  <button
+                    type="button"
+                    onclick="openEditInvoiceModal('${inv.id}')"
+                    class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold cursor-pointer"
+                  >
+                    تعديل الفاتورة
+                  </button>
+                  <button
+                    type="button"
+                    onclick="cancelInvoiceAndRestore('${inv.id}')"
+                    class="px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer"
+                  >
+                    إلغاء / إرجاع
+                  </button>
+                </div>
+              </div>
+
+              <p class="text-xs text-slate-700 bg-slate-50 rounded-xl p-2.5">${escapeHtml(itemsText)}</p>
+
+              <div class="flex items-center justify-between text-xs sm:text-sm pt-1">
+                <span class="font-bold text-emerald-700">الربح: ${formatIls(inv.profit)}</span>
+                <span class="text-base font-extrabold text-teal-800">الإجمالي: ${formatIls(inv.total)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function cancelInvoiceAndRestore(invoiceId) {
+      const idx = state.invoices.findIndex((i) => i.id === invoiceId);
+      if (idx === -1) return;
+
+      const inv = state.invoices[idx];
+      (inv.items || []).forEach((line) => {
+        const item = state.inventory.find((p) => p.id === line.itemId);
+        if (item) {
+          item.stockTablets = Number(item.stockTablets) + (Number(line.totalTablets) || Number(line.qty) || 0);
+        }
+      });
+
+      state.invoices.splice(idx, 1);
+      pushNotification(
+        'invoice',
+        `إلغاء / إرجاع فاتورة #${inv.number}`,
+        `تم إلغاء الفاتورة #${inv.number} بقيمة ${formatIls(inv.total)} وإرجاع الأصناف إلى المخزون.`
+      );
+      persistInventory();
+      persistInvoices();
+      renderAll();
+      showToast(`تم إلغاء الفاتورة #${inv.number} وإرجاع الكميات للمخزون.`, 'ok');
+    }
+
+    // =====================================================
+    // 3B) Full Invoice Editing & Returns Modal
+    // =====================================================
+    function openEditInvoiceModal(invoiceId) {
+      const inv = state.invoices.find((i) => i.id === invoiceId);
+      if (!inv) return;
+
+      state.editingInvoiceDraft = {
+        invoiceId: inv.id,
+        number: inv.number,
+        createdAt: inv.createdAt,
+        paymentMethod: inv.paymentMethod || 'cash',
+        customerId: inv.customerId || '',
+        customerName: inv.customerName || '',
+        editNote: inv.editNote || '',
+        lines: structuredClone(inv.items || []).map((l, idx) => ({
+          ...l,
+          draftKey: l.lineId || `draft-${idx}-${Date.now()}`
+        }))
+      };
+
+      document.getElementById('edit-inv-id').value = inv.id;
+      document.getElementById('edit-inv-modal-title').textContent = toEnglishDigits(`تعديل الفاتورة #${inv.number}`);
+      document.getElementById('edit-inv-datetime').value = toDateTimeLocalValue(inv.createdAt);
+      document.getElementById('edit-inv-payment-method').value = state.editingInvoiceDraft.paymentMethod;
+      document.getElementById('edit-inv-note').value = state.editingInvoiceDraft.editNote;
+
+      populateEditInvoiceCustomerSelect();
+      populateEditAddProductSelect();
+      onEditInvPaymentMethodChanged();
+      renderEditInvoiceLines();
+
+      document.getElementById('edit-invoice-modal').classList.remove('hidden');
+    }
+
+    function closeEditInvoiceModal() {
+      state.editingInvoiceDraft = null;
+      document.getElementById('edit-invoice-modal').classList.add('hidden');
+    }
+
+    function populateEditInvoiceCustomerSelect() {
+      const sel = document.getElementById('edit-inv-customer-select');
+      if (!sel || !state.editingInvoiceDraft) return;
+      sel.innerHTML = '<option value="__new__">+ عميل جديد (أدخل الاسم والجوال أدناه)</option>';
+      state.customers.forEach((c) => {
+        const opt = document.createElement('option');
+        opt.value = c.id;
+        opt.textContent = toEnglishDigits(`${c.name} (${c.phone || 'بدون رقم'})`);
+        sel.appendChild(opt);
+      });
+
+      if (state.editingInvoiceDraft.customerId && state.customers.some((c) => c.id === state.editingInvoiceDraft.customerId)) {
+        sel.value = state.editingInvoiceDraft.customerId;
+      } else if (state.customers.length > 0 && state.editingInvoiceDraft.paymentMethod !== 'credit') {
+        sel.value = state.customers[0].id;
+      } else {
+        sel.value = '__new__';
+      }
+      onEditInvCustomerSelectChange();
+    }
+
+    function onEditInvPaymentMethodChanged() {
+      const method = document.getElementById('edit-inv-payment-method')?.value;
+      if (state.editingInvoiceDraft) state.editingInvoiceDraft.paymentMethod = method;
+      document.getElementById('edit-inv-credit-box')?.classList.toggle('hidden', method !== 'credit');
+      onEditInvCustomerSelectChange();
+    }
+
+    function onEditInvCustomerSelectChange() {
+      const val = document.getElementById('edit-inv-customer-select')?.value;
+      document.getElementById('edit-inv-new-customer-fields')?.classList.toggle('hidden', val !== '__new__');
+    }
+
+    function populateEditAddProductSelect() {
+      const sel = document.getElementById('edit-add-item-select');
+      if (!sel) return;
+      sel.innerHTML = '';
+      if (state.inventory.length === 0) {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'لا توجد أصناف في المخزون';
+        sel.appendChild(opt);
+        return;
+      }
+      state.inventory.forEach((item) => {
+        const opt = document.createElement('option');
+        opt.value = item.id;
+        const defUnit = getDefaultUnitForItem(item);
+        const defPrice = getUnitSellPrice(item, defUnit);
+        opt.textContent = toEnglishDigits(`${item.name} — ${UNIT_LABELS[defUnit]}: ${formatNum(defPrice)} ₪ (مخزون: ${item.stockTablets})`);
+        sel.appendChild(opt);
+      });
+      onEditAddItemSelectionChange();
+    }
+
+    function onEditAddItemSelectionChange() {
+      const itemId = document.getElementById('edit-add-item-select')?.value;
+      const item = state.inventory.find((i) => i.id === itemId);
+      const unitSel = document.getElementById('edit-add-unit-select');
+      if (!unitSel) return;
+      const defUnit = getDefaultUnitForItem(item);
+      const stripOpt = unitSel.querySelector('option[value="strip"]');
+      if (stripOpt) stripOpt.disabled = defUnit !== 'strip';
+      unitSel.value = defUnit;
+    }
+
+    function renderEditInvoiceLines() {
+      const draft = state.editingInvoiceDraft;
+      if (!draft) return;
+
+      const listEl = document.getElementById('edit-inv-lines-list');
+      if (draft.lines.length === 0) {
+        listEl.innerHTML = `<p class="text-center py-4 text-xs text-rose-800 bg-rose-50 rounded-xl font-bold">لا توجد أصناف متبقية — أضف صنفاً أو اختر «حذف الفاتورة»</p>`;
+        updateEditInvoiceTotalsPreview();
+        return;
+      }
+
+      listEl.innerHTML = draft.lines
+        .map((line, idx) => {
+          const invItem = state.inventory.find((i) => i.id === line.itemId);
+          const tPerUnit = invItem ? getTabletsPerUnit(invItem, line.unit) : (Number(line.tabletsPerUnit) || 1);
+          const totalTabs = (Number(line.qty) || 0) * tPerUnit;
+          const lineTotal = (Number(line.sellPrice) || 0) * (Number(line.qty) || 0);
+
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(line.name)}</p>
+                <button
+                  type="button"
+                  onclick="removeLineFromEditInvoice(${idx})"
+                  class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold cursor-pointer"
+                >
+                  حذف الصنف
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">الوحدة</label>
+                  <select
+                    onchange="updateEditLineField(${idx}, 'unit', this.value)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold outline-none"
+                  >
+                    <option value="tablet" ${line.unit === 'tablet' ? 'selected' : ''}>حبة</option>
+                    <option value="strip" ${line.unit === 'strip' ? 'selected' : ''}>شريط</option>
+                    <option value="box" ${line.unit === 'box' ? 'selected' : ''}>علبة</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">الكمية (${toEnglishDigits(totalTabs)} حبة)</label>
+                  <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="${toEnglishDigits(line.qty)}"
+                    oninput="updateEditLineField(${idx}, 'qty', this.value)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-center text-xs font-bold outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-600 mb-1">سعر الوحدة (₪)</label>
+                  <input
+                    type="number"
+                    min="0.01"
+                    step="0.01"
+                    value="${toEnglishDigits(Number(line.sellPrice).toFixed(2))}"
+                    oninput="updateEditLineField(${idx}, 'sellPrice', this.value)"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-extrabold text-teal-800 outline-none"
+                  />
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-left">
+                  <span class="block text-[10px] text-slate-500">المجموع</span>
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-900">${formatIls(lineTotal)}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      updateEditInvoiceTotalsPreview();
+    }
+
+    function updateEditLineField(index, field, rawVal) {
+      const draft = state.editingInvoiceDraft;
+      if (!draft || !draft.lines[index]) return;
+      const line = draft.lines[index];
+      const invItem = state.inventory.find((i) => i.id === line.itemId);
+
+      if (field === 'unit') {
+        line.unit = rawVal;
+        line.unitLabel = UNIT_LABELS[rawVal] || rawVal;
+        if (invItem) {
+          line.tabletsPerUnit = getTabletsPerUnit(invItem, rawVal);
+          line.sellPrice = getUnitSellPrice(invItem, rawVal);
+          line.wholesalePrice = getUnitWholesalePrice(invItem, rawVal);
+        }
+      } else if (field === 'qty') {
+        const q = parseInt(rawVal, 10);
+        line.qty = isNaN(q) || q < 1 ? 1 : q;
+      } else if (field === 'sellPrice') {
+        const p = parseFloat(rawVal);
+        line.sellPrice = isNaN(p) || p < 0 ? 0 : p;
+      }
+
+      if (invItem) {
+        line.tabletsPerUnit = getTabletsPerUnit(invItem, line.unit);
+        line.wholesalePrice = getUnitWholesalePrice(invItem, line.unit);
+      }
+      line.totalTablets = (Number(line.qty) || 1) * (Number(line.tabletsPerUnit) || 1);
+      line.lineTotal = (Number(line.sellPrice) || 0) * (Number(line.qty) || 1);
+      line.lineProfit = ((Number(line.sellPrice) || 0) - (Number(line.wholesalePrice) || 0)) * (Number(line.qty) || 1);
+
+      renderEditInvoiceLines();
+    }
+
+    function removeLineFromEditInvoice(index) {
+      const draft = state.editingInvoiceDraft;
+      if (!draft) return;
+      draft.lines.splice(index, 1);
+      renderEditInvoiceLines();
+    }
+
+    function addLineToEditInvoice() {
+      const draft = state.editingInvoiceDraft;
+      if (!draft) return;
+      const itemId = document.getElementById('edit-add-item-select')?.value;
+      const item = state.inventory.find((i) => i.id === itemId);
+      let unit = document.getElementById('edit-add-unit-select')?.value || getDefaultUnitForItem(item);
+      if (item && getDefaultUnitForItem(item) !== 'strip' && unit === 'strip') {
+        unit = 'tablet';
+      }
+      const qty = parseInt(document.getElementById('edit-add-qty-input')?.value, 10);
+
+      if (!item) {
+        showToast('يرجى اختيار صنف صحيح للإضافة.', 'warn');
+        return;
+      }
+      if (isNaN(qty) || qty < 1) {
+        showToast('يرجى إدخال كمية صحيحة (1 أو أكثر).', 'warn');
+        return;
+      }
+
+      const sellPrice = getUnitSellPrice(item, unit);
+      const wholesalePrice = getUnitWholesalePrice(item, unit);
+      const tabletsPerUnit = getTabletsPerUnit(item, unit);
+      const totalTablets = qty * tabletsPerUnit;
+
+      draft.lines.push({
+        draftKey: `draft-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        lineId: `line-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        itemId: item.id,
+        name: item.name,
+        unit,
+        unitLabel: UNIT_LABELS[unit],
+        qty,
+        tabletsPerUnit,
+        totalTablets,
+        sellPrice,
+        wholesalePrice,
+        lineTotal: sellPrice * qty,
+        lineProfit: (sellPrice - wholesalePrice) * qty
+      });
+
+      document.getElementById('edit-add-qty-input').value = 1;
+      renderEditInvoiceLines();
+      showToast(`تمت إضافة ${qty} ${UNIT_LABELS[unit]} من "${item.name}".`, 'ok');
+    }
+
+    function updateEditInvoiceTotalsPreview() {
+      const draft = state.editingInvoiceDraft;
+      if (!draft) return;
+      let total = 0;
+      let profit = 0;
+      draft.lines.forEach((l) => {
+        total += (Number(l.sellPrice) || 0) * (Number(l.qty) || 0);
+        profit += ((Number(l.sellPrice) || 0) - (Number(l.wholesalePrice) || 0)) * (Number(l.qty) || 0);
+      });
+      document.getElementById('edit-inv-total-preview').textContent = formatIls(total);
+      document.getElementById('edit-inv-profit-preview').textContent = formatIls(profit);
+    }
+
+    function saveEditedInvoice() {
+      const draft = state.editingInvoiceDraft;
+      if (!draft) return;
+
+      const origInv = state.invoices.find((i) => i.id === draft.invoiceId);
+      if (!origInv) return;
+
+      if (draft.lines.length === 0) {
+        showToast('لا يمكن حفظ فاتورة فارغة — أضف صنفاً أو اختر «حذف الفاتورة».', 'warn');
+        return;
+      }
+
+      for (const l of draft.lines) {
+        if (!l.sellPrice || l.sellPrice <= 0 || !l.qty || l.qty < 1) {
+          showToast(`يرجى التحقق من السعر والكمية للصنف "${l.name}".`, 'warn');
+          return;
+        }
+      }
+
+      const simulatedStock = new Map();
+      state.inventory.forEach((item) => {
+        simulatedStock.set(item.id, Number(item.stockTablets) || 0);
+      });
+
+      (origInv.items || []).forEach((oldLine) => {
+        if (simulatedStock.has(oldLine.itemId)) {
+          simulatedStock.set(
+            oldLine.itemId,
+            simulatedStock.get(oldLine.itemId) + (Number(oldLine.totalTablets) || Number(oldLine.qty) || 0)
+          );
+        }
+      });
+
+      for (const newLine of draft.lines) {
+        if (!simulatedStock.has(newLine.itemId)) {
+          showToast(`الصنف "${newLine.name}" غير موجود في المخزون.`, 'err');
+          return;
+        }
+        const avail = simulatedStock.get(newLine.itemId);
+        const needed = Number(newLine.totalTablets) || 0;
+        if (needed > avail) {
+          showToast(`الكمية المطلوبة للصنف "${newLine.name}" (${needed} حبة) تتجاوز المتاح (${avail} حبة).`, 'err');
+          return;
+        }
+        simulatedStock.set(newLine.itemId, avail - needed);
+      }
+
+      const paymentMethod = document.getElementById('edit-inv-payment-method').value;
+      let customerId = null;
+      let customerName = null;
+
+      if (paymentMethod === 'credit') {
+        const chosen = document.getElementById('edit-inv-customer-select').value;
+        if (chosen === '__new__') {
+          const name = (document.getElementById('edit-inv-new-cust-name').value || '').trim();
+          const phone = toEnglishDigits((document.getElementById('edit-inv-new-cust-phone').value || '').trim());
+          if (!name) {
+            showToast('يرجى إدخال اسم العميل للفاتورة الآجلة.', 'warn');
+            return;
+          }
+          const newCust = {
+            id: `cust-${Date.now()}`,
+            name,
+            phone,
+            payments: []
+          };
+          state.customers.unshift(newCust);
+          persistCustomers();
+          customerId = newCust.id;
+          customerName = newCust.name;
+        } else {
+          const cObj = state.customers.find((c) => c.id === chosen);
+          if (!cObj) {
+            showToast('يرجى اختيار عميل صحيح.', 'warn');
+            return;
+          }
+          customerId = cObj.id;
+          customerName = cObj.name;
+        }
+      }
+
+      state.inventory.forEach((item) => {
+        if (simulatedStock.has(item.id)) {
+          item.stockTablets = simulatedStock.get(item.id);
+        }
+      });
+
+      const dtVal = document.getElementById('edit-inv-datetime').value;
+      const parsedDate = dtVal ? new Date(dtVal) : new Date(origInv.createdAt);
+      const validIso = isNaN(parsedDate.getTime()) ? origInv.createdAt : parsedDate.toISOString();
+
+      let newTotal = 0;
+      let newProfit = 0;
+      const finalizedLines = draft.lines.map((l) => {
+        const lineTotal = (Number(l.sellPrice) || 0) * (Number(l.qty) || 1);
+        const lineProfit = ((Number(l.sellPrice) || 0) - (Number(l.wholesalePrice) || 0)) * (Number(l.qty) || 1);
+        newTotal += lineTotal;
+        newProfit += lineProfit;
+        return {
+          lineId: l.lineId || `line-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          itemId: l.itemId,
+          name: l.name,
+          unit: l.unit,
+          unitLabel: UNIT_LABELS[l.unit] || l.unitLabel,
+          qty: Number(l.qty) || 1,
+          tabletsPerUnit: Number(l.tabletsPerUnit) || 1,
+          totalTablets: Number(l.totalTablets) || Number(l.qty) || 1,
+          sellPrice: Number(l.sellPrice) || 0,
+          wholesalePrice: Number(l.wholesalePrice) || 0,
+          lineTotal,
+          lineProfit
+        };
+      });
+
+      const oldTotal = Number(origInv.total) || 0;
+      const editNote = (document.getElementById('edit-inv-note').value || '').trim();
+
+      origInv.createdAt = validIso;
+      origInv.dateKey = getTodayIsoKey(validIso);
+      origInv.paymentMethod = paymentMethod;
+      origInv.paymentLabel = PAYMENT_LABELS[paymentMethod] || paymentMethod;
+      origInv.customerId = customerId;
+      origInv.customerName = customerName;
+      origInv.items = finalizedLines;
+      origInv.total = newTotal;
+      origInv.profit = newProfit;
+      origInv.editedAt = new Date().toISOString();
+      origInv.editNote = editNote;
+
+      pushNotification(
+        'invoice',
+        `تعديل فاتورة #${origInv.number}`,
+        `تم تعديل الفاتورة #${origInv.number} من ${formatIls(oldTotal)} إلى ${formatIls(newTotal)} (${origInv.paymentLabel}) وتسوية المخزون والذمم.`
+      );
+
+      persistInventory();
+      persistInvoices();
+      persistCustomers();
+      closeEditInvoiceModal();
+      renderAll();
+
+      if (!document.getElementById('statement-print-modal').classList.contains('hidden') && customerId) {
+        openCustomerStatement(customerId);
+      }
+
+      showToast(`تم حفظ تعديلات الفاتورة #${origInv.number} وتسوية المخزون.`, 'ok');
+    }
+
+    function deleteEditedInvoice() {
+      const draft = state.editingInvoiceDraft;
+      if (!draft) return;
+      const id = draft.invoiceId;
+      closeEditInvoiceModal();
+      cancelInvoiceAndRestore(id);
+    }
+
+    // =====================================================
+    // 4) Customers, Credit Ledger, PDF & WhatsApp
+    // =====================================================
+    function handleAddCustomer(e) {
+      e.preventDefault();
+      const name = (document.getElementById('cust-name').value || '').trim();
+      const phone = toEnglishDigits((document.getElementById('cust-phone').value || '').trim());
+      if (!name || !phone) {
+        showToast('يرجى إدخال اسم العميل ورقم الجوال.', 'warn');
+        return;
+      }
+
+      state.customers.unshift({
+        id: `cust-${Date.now()}`,
+        name,
+        phone,
+        payments: []
+      });
+
+      persistCustomers();
+      document.getElementById('add-customer-form').reset();
+      renderAll();
+      showToast(`تمت إضافة العميل "${name}".`, 'ok');
+    }
+
+    function getCustomerCreditInvoices(customerId) {
+      return state.invoices.filter((inv) => inv.paymentMethod === 'credit' && inv.customerId === customerId);
+    }
+
+    function getCustomerTotalDebt(customerId) {
+      return getCustomerCreditInvoices(customerId).reduce((sum, inv) => sum + (Number(inv.total) || 0), 0);
+    }
+
+    function getCustomerTotalPaid(customerId) {
+      const cust = state.customers.find((c) => c.id === customerId);
+      if (!cust) return 0;
+      return (cust.payments || []).reduce((sum, p) => sum + (Number(p.amount) || 0), 0);
+    }
+
+    function getCustomerBalance(customerId) {
+      return Math.max(0, getCustomerTotalDebt(customerId) - getCustomerTotalPaid(customerId));
+    }
+
+    function renderCustomersList() {
+      const listEl = document.getElementById('customers-list');
+      let totalReceivables = 0;
+      state.customers.forEach((c) => {
+        totalReceivables += getCustomerBalance(c.id);
+      });
+      document.getElementById('total-receivables-badge').textContent = `إجمالي الديون المستحقة: ${formatIls(totalReceivables)}`;
+
+      if (state.customers.length === 0) {
+        listEl.innerHTML = `<p class="text-center py-8 text-sm text-slate-400 font-semibold">لا يوجد عملاء مسجلون بعد</p>`;
+        return;
+      }
+
+      listEl.innerHTML = state.customers
+        .map((c) => {
+          const debt = getCustomerTotalDebt(c.id);
+          const paid = getCustomerTotalPaid(c.id);
+          const balance = Math.max(0, debt - paid);
+
+          return `
+            <div class="rounded-xl border border-slate-200/90 bg-white p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center flex-wrap gap-2">
+                  <h3 class="text-base font-bold text-slate-900">${escapeHtml(c.name)}</h3>
+                  <span class="text-xs text-slate-500 font-semibold" dir="ltr">${escapeHtml(toEnglishDigits(c.phone || ''))}</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
+                  <span>إجمالي الديون: <strong class="text-slate-800">${formatIls(debt)}</strong></span>
+                  <span>المسدد: <strong class="text-emerald-700">${formatIls(paid)}</strong></span>
+                  <span>المتبقي: <strong class="${balance > 0.009 ? 'text-rose-700' : 'text-emerald-700'}">${formatIls(balance)}</strong></span>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onclick="openPaymentModal('${c.id}')"
+                  class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold transition cursor-pointer"
+                >
+                  تسجيل دفعة
+                </button>
+                <button
+                  type="button"
+                  onclick="openCustomerStatement('${c.id}')"
+                  class="px-3.5 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition cursor-pointer"
+                >
+                  كشف الدَّين (PDF / واتساب)
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openPaymentModal(customerId) {
+      const cust = state.customers.find((c) => c.id === customerId);
+      if (!cust) return;
+      const balance = getCustomerBalance(customerId);
+
+      document.getElementById('pay-customer-id').value = cust.id;
+      document.getElementById('pay-modal-title').textContent = `تسجيل دفعة — ${cust.name}`;
+      document.getElementById('pay-modal-balance').textContent = `الرصيد المتبقي المستحق: ${formatIls(balance)}`;
+      document.getElementById('pay-amount-input').value = balance > 0 ? toEnglishDigits(balance.toFixed(2)) : '';
+      document.getElementById('pay-cashbox-select').value = 'cash';
+      document.getElementById('pay-note-input').value = '';
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function handleRecordCustomerPayment(e) {
+      e.preventDefault();
+      const customerId = document.getElementById('pay-customer-id').value;
+      const amount = parseFloat(document.getElementById('pay-amount-input').value);
+      const cashbox = document.getElementById('pay-cashbox-select').value;
+      const note = (document.getElementById('pay-note-input').value || '').trim();
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast('يرجى إدخال مبلغ صحيح أكبر من 0.', 'warn');
+        return;
+      }
+
+      const cust = state.customers.find((c) => c.id === customerId);
+      if (!cust) return;
+
+      if (!Array.isArray(cust.payments)) cust.payments = [];
+      const now = new Date();
+      cust.payments.unshift({
+        id: `pay-${Date.now()}`,
+        amount,
+        cashbox,
+        cashboxLabel: PAYMENT_LABELS[cashbox] || cashbox,
+        note: note || 'تسديد دَين',
+        createdAt: now.toISOString(),
+        dateKey: getTodayIsoKey(now)
+      });
+
+      pushNotification(
+        'debt',
+        `تسديد دفعة دَين — ${cust.name}`,
+        `تم استلام دفعة بقيمة ${formatIls(amount)} من العميل "${cust.name}" عبر ${PAYMENT_LABELS[cashbox] || cashbox}.`
+      );
+
+      persistCustomers();
+      closePaymentModal();
+      renderAll();
+      showToast(`تم تسجيل دفعة ${formatIls(amount)} للعميل "${cust.name}".`, 'ok');
+    }
+
+    function openCustomerStatement(customerId) {
+      const cust = state.customers.find((c) => c.id === customerId);
+      if (!cust) return;
+
+      const creditInvoices = getCustomerCreditInvoices(customerId);
+      const payments = cust.payments || [];
+      const totalDebt = getCustomerTotalDebt(customerId);
+      const totalPaid = getCustomerTotalPaid(customerId);
+      const remaining = Math.max(0, totalDebt - totalPaid);
+
+      document.getElementById('stmt-pharmacy-name').textContent = state.settings.pharmacyName;
+      document.getElementById('stmt-pharmacist-name').textContent = state.settings.pharmacistName;
+      document.getElementById('stmt-customer-name').textContent = cust.name;
+      document.getElementById('stmt-customer-phone').textContent = toEnglishDigits(cust.phone || '—');
+      document.getElementById('stmt-date').textContent = formatDateTime(new Date().toISOString());
+
+      const invTbody = document.getElementById('stmt-invoices-tbody');
+      if (creditInvoices.length === 0) {
+        invTbody.innerHTML = `<tr><td colspan="5" class="p-3 text-center text-slate-400">لا توجد فواتير آجلة مسجلة</td></tr>`;
+      } else {
+        invTbody.innerHTML = creditInvoices
+          .map((inv) => {
+            const desc = (inv.items || [])
+              .map((l) => `${l.name} (${toEnglishDigits(l.qty)} ${l.unitLabel})`)
+              .join('، ');
+            return `
+              <tr>
+                <td class="p-2.5 font-extrabold">#${toEnglishDigits(inv.number)}</td>
+                <td class="p-2.5 text-slate-600">${formatDateTime(inv.createdAt)}</td>
+                <td class="p-2.5">${escapeHtml(desc)}</td>
+                <td class="p-2.5 font-extrabold">${formatNum(inv.total)} ₪</td>
+                <td class="no-print p-2.5">
+                  <button
+                    type="button"
+                    onclick="openEditInvoiceModal('${inv.id}')"
+                    class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold cursor-pointer"
+                  >
+                    تعديل
+                  </button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      const payTbody = document.getElementById('stmt-payments-tbody');
+      if (payments.length === 0) {
+        payTbody.innerHTML = `<tr><td colspan="4" class="p-3 text-center text-slate-400">لا توجد دفعات مسجلة</td></tr>`;
+      } else {
+        payTbody.innerHTML = payments
+          .map(
+            (p) => `
+            <tr>
+              <td class="p-2.5 text-slate-600">${formatDateTime(p.createdAt)}</td>
+              <td class="p-2.5 font-semibold">${escapeHtml(p.cashboxLabel || PAYMENT_LABELS[p.cashbox] || '')}</td>
+              <td class="p-2.5 text-slate-600">${escapeHtml(p.note || '')}</td>
+              <td class="p-2.5 font-extrabold text-emerald-700">${formatNum(p.amount)} ₪</td>
+            </tr>
+          `
+          )
+          .join('');
+      }
+
+      document.getElementById('stmt-total-debt').textContent = formatIls(totalDebt);
+      document.getElementById('stmt-total-paid').textContent = formatIls(totalPaid);
+      document.getElementById('stmt-remaining').textContent = formatIls(remaining);
+
+      const waBtn = document.getElementById('statement-whatsapp-btn');
+      waBtn.onclick = () => shareStatementOnWhatsapp(cust, creditInvoices, payments, totalDebt, totalPaid, remaining);
+
+      document.getElementById('statement-print-modal').classList.remove('hidden');
+    }
+
+    function closeStatementModal() {
+      document.getElementById('statement-print-modal').classList.add('hidden');
+    }
+
+    function normalizePhoneForWa(rawPhone) {
+      let digits = toEnglishDigits(rawPhone || '').replace(/\D+/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('00')) digits = digits.slice(2);
+      if (digits.startsWith('05') && digits.length === 10) {
+        digits = '970' + digits.slice(1);
+      }
+      return digits;
+    }
+
+    function shareStatementOnWhatsapp(cust, creditInvoices, payments, totalDebt, totalPaid, remaining) {
+      const lines = [
+        `*${state.settings.pharmacyName}*`,
+        `الصيدلي المسؤول: ${state.settings.pharmacistName}`,
+        `كشف حساب دَين للعميل: *${cust.name}*`,
+        `التاريخ: ${formatDateTime(new Date().toISOString())}`,
+        `--------------------------`
+      ];
+
+      if (creditInvoices.length > 0) {
+        lines.push(`*الفواتير الآجلة:*`);
+        creditInvoices.forEach((inv) => {
+          const itemsStr = (inv.items || []).map((l) => `${l.name} (${toEnglishDigits(l.qty)} ${l.unitLabel})`).join('، ');
+          lines.push(`• فاتورة #${toEnglishDigits(inv.number)} [${formatDateTime(inv.createdAt)}]: ${itemsStr} = *${formatNum(inv.total)} ₪*`);
+        });
+      }
+
+      if (payments.length > 0) {
+        lines.push(`*الدفعات المسددة:*`);
+        payments.forEach((p) => {
+          lines.push(`• دفعة (${p.cashboxLabel || PAYMENT_LABELS[p.cashbox] || ''}) [${formatDateTime(p.createdAt)}]: *${formatNum(p.amount)} ₪*`);
+        });
+      }
+
+      lines.push(`--------------------------`);
+      lines.push(`إجمالي الديون: ${formatNum(totalDebt)} ₪`);
+      lines.push(`إجمالي المسدد: ${formatNum(totalPaid)} ₪`);
+      lines.push(`*المتبقي المستحق: ${formatNum(remaining)} ₪*`);
+
+      const textEncoded = encodeURIComponent(toEnglishDigits(lines.join('\n')));
+      const waPhone = normalizePhoneForWa(cust.phone);
+      const url = waPhone ? `https://wa.me/${waPhone}?text=${textEncoded}` : `https://wa.me/?text=${textEncoded}`;
+
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('تم فتح واتساب بملخص الكشف.', 'ok');
+    }
+
+    // =====================================================
+    // 5) Notifications Center
+    // =====================================================
+    function renderNotificationsCenter() {
+      const summaryEl = document.getElementById('live-alerts-summary-cards');
+      const feedEl = document.getElementById('notifications-feed-list');
+      if (!summaryEl || !feedEl) return;
+
+      const lowItems = state.inventory.filter(
+        (item) => Number(item.stockTablets) <= Number(item.lowStockThreshold ?? 10)
+      );
+      const debtors = state.customers.filter((c) => getCustomerBalance(c.id) > 0.009);
+      const totalDebt = debtors.reduce((sum, c) => sum + getCustomerBalance(c.id), 0);
+      const lastBackupLabel = state.lastBackupAt ? formatDateTime(state.lastBackupAt) : 'لم يتم التصدير بعد';
+
+      summaryEl.innerHTML = `
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-3.5">
+          <span class="text-xs font-bold text-amber-950">أصناف منخفضة / نافدة</span>
+          <p class="text-xl font-extrabold text-amber-950 mt-1">${toEnglishDigits(lowItems.length)} صنف</p>
+          <p class="text-xs text-amber-900 mt-0.5 truncate">${lowItems.map((i) => i.name).join('، ') || 'المخزون متوفر'}</p>
+        </div>
+
+        <div class="rounded-xl border border-rose-200 bg-rose-50/70 p-3.5">
+          <span class="text-xs font-bold text-rose-950">العملاء أصحاب الذمم</span>
+          <p class="text-xl font-extrabold text-rose-950 mt-1">${toEnglishDigits(debtors.length)} عميل (${formatIls(totalDebt)})</p>
+          <p class="text-xs text-rose-900 mt-0.5 truncate">${debtors.map((c) => c.name).join('، ') || 'لا توجد ديون معلقة'}</p>
+        </div>
+
+        <div class="rounded-xl border border-teal-200 bg-teal-50/70 p-3.5 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-teal-950">آخر نسخة احتياطية JSON</span>
+            <p class="text-sm font-extrabold text-teal-950 mt-1">${lastBackupLabel}</p>
+          </div>
+          <button
+            type="button"
+            onclick="exportBackupJson()"
+            class="mt-2 px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold self-start cursor-pointer"
+          >
+            تصدير نسخة الآن
+          </button>
+        </div>
+      `;
+
+      if (state.notifications.length === 0) {
+        feedEl.innerHTML = `<p class="text-center py-8 text-sm text-slate-400 font-semibold">لا توجد إشعارات مسجلة حالياً</p>`;
+        return;
+      }
+
+      feedEl.innerHTML = state.notifications
+        .map((n) => {
+          const badgeCls =
+            n.category === 'backup'
+              ? 'bg-amber-100 text-amber-950'
+              : n.category === 'stock'
+              ? 'bg-rose-100 text-rose-900'
+              : n.category === 'price'
+              ? 'bg-amber-100 text-amber-900'
+              : 'bg-teal-100 text-teal-900';
+          const catLabel =
+            n.category === 'backup'
+              ? 'نسخ احتياطي'
+              : n.category === 'stock'
+              ? 'مخزون'
+              : n.category === 'price'
+              ? 'تسعير'
+              : n.category === 'debt'
+              ? 'ذمم'
+              : 'فواتير';
+
+          return `
+            <div class="rounded-xl border ${n.read ? 'border-slate-200 bg-slate-50/70' : 'border-teal-300 bg-white'} p-3.5 flex items-start justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex items-center flex-wrap gap-2">
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${badgeCls}">${catLabel}</span>
+                  <h4 class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(n.title)}</h4>
+                  <span class="text-[11px] text-slate-500">${formatDateTime(n.createdAt)}</span>
+                </div>
+                <p class="text-xs text-slate-700">${escapeHtml(n.message)}</p>
+              </div>
+              ${
+                !n.read
+                  ? `<button type="button" onclick="markNotificationRead('${n.id}')" class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 text-xs font-bold shrink-0 cursor-pointer">مقروء</button>`
+                  : `<span class="text-[11px] text-slate-400 shrink-0">مقروء</span>`
+              }
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function markNotificationRead(id) {
+      const n = state.notifications.find((item) => item.id === id);
+      if (n) {
+        n.read = true;
+        persistNotifications();
+        updateBadges();
+        renderNotificationsCenter();
+      }
+    }
+
+    function markAllNotificationsRead() {
+      state.notifications.forEach((n) => (n.read = true));
+      persistNotifications();
+      updateBadges();
+      renderNotificationsCenter();
+      showToast('تم تعليم جميع الإشعارات كمقروءة.', 'ok');
+    }
+
+    function clearReadNotifications() {
+      state.notifications = state.notifications.filter((n) => !n.read);
+      persistNotifications();
+      updateBadges();
+      renderNotificationsCenter();
+      showToast('تم مسح الإشعارات المقروءة.', 'ok');
+    }
+
+    // =====================================================
+    // JSON Backup Export & Import
+    // =====================================================
+    function exportBackupJson() {
+      try {
+        const nowIso = new Date().toISOString();
+        const payload = {
+          app: 'safi-pharm-v2',
+          exportedAt: nowIso,
+          settings: state.settings,
+          inventory: state.inventory,
+          invoices: state.invoices,
+          customers: state.customers,
+          notifications: state.notifications
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `safi-pharm-backup-${getTodayIsoKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+
+        state.lastBackupAt = nowIso;
+        state.backupBannerDismissed = false;
+        localStorage.setItem(STORAGE_KEYS.LAST_BACKUP_AT, nowIso);
+        document.getElementById('backup-reminder-banner')?.classList.add('hidden');
+        state.notifications.forEach((n) => {
+          if (n.category === 'backup') n.read = true;
+        });
+        persistNotifications();
+        updateBadges();
+        renderNotificationsCenter();
+
+        showToast('تم تصدير النسخة الاحتياطية JSON وتحديث مؤقت التذكير.', 'ok');
+      } catch (e) {
+        console.error(e);
+        showToast('تعذّر تصدير النسخة الاحتياطية.', 'err');
+      }
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.inventory) || !Array.isArray(data.invoices)) {
+            showToast('ملف النسخة الاحتياطية غير مطابق لبنية البيانات.', 'err');
+            return;
+          }
+          if (data.settings) {
+            state.settings = {
+              pharmacyName: (data.settings.pharmacyName || state.settings.pharmacyName).trim(),
+              pharmacistName: (data.settings.pharmacistName || state.settings.pharmacistName).trim()
+            };
+            persistSettings();
+          }
+          state.inventory = data.inventory;
+          state.invoices = data.invoices;
+          state.customers = Array.isArray(data.customers) ? data.customers : state.customers;
+          state.notifications = Array.isArray(data.notifications) ? data.notifications : state.notifications;
+          state.cart = [];
+
+          persistInventory();
+          persistInvoices();
+          persistCustomers();
+          persistNotifications();
+          renderAll();
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح.', 'ok');
+        } catch (err) {
+          console.error(err);
+          showToast('تعذّر قراءة ملف النسخة الاحتياطية.', 'err');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =====================================================
+    // Storage, Navigation, Dashboard & Utility Helpers
+    // =====================================================
+    function loadFromStorage() {
+      try {
+        const s = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        if (s) state.settings = { ...DEFAULT_SETTINGS, ...JSON.parse(s) };
+
+        const inv = localStorage.getItem(STORAGE_KEYS.INVENTORY);
+        if (inv) {
+          state.inventory = JSON.parse(inv);
+        } else {
+          state.inventory = structuredClone(DEFAULT_INVENTORY);
+          persistInventory();
+        }
+
+        const invoices = localStorage.getItem(STORAGE_KEYS.INVOICES);
+        state.invoices = invoices ? JSON.parse(invoices) : [];
+
+        const custs = localStorage.getItem(STORAGE_KEYS.CUSTOMERS);
+        if (custs) {
+          state.customers = JSON.parse(custs);
+        } else {
+          state.customers = structuredClone(DEFAULT_CUSTOMERS);
+          persistCustomers();
+        }
+
+        const notifs = localStorage.getItem(STORAGE_KEYS.NOTIFICATIONS);
+        state.notifications = notifs ? JSON.parse(notifs) : [];
+
+        state.lastBackupAt = localStorage.getItem(STORAGE_KEYS.LAST_BACKUP_AT) || null;
+      } catch (err) {
+        console.error('Storage load error:', err);
+        state.inventory = structuredClone(DEFAULT_INVENTORY);
+        state.customers = structuredClone(DEFAULT_CUSTOMERS);
+      }
+    }
+
+    function persistSettings() {
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(state.settings));
+    }
+
+    function persistInventory() {
+      localStorage.setItem(STORAGE_KEYS.INVENTORY, JSON.stringify(state.inventory));
+    }
+
+    function persistInvoices() {
+      localStorage.setItem(STORAGE_KEYS.INVOICES, JSON.stringify(state.invoices));
+    }
+
+    function persistCustomers() {
+      localStorage.setItem(STORAGE_KEYS.CUSTOMERS, JSON.stringify(state.customers));
+    }
+
+    function persistNotifications() {
+      localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(state.notifications));
+    }
+
+    function pushNotification(category, title, message) {
+      state.notifications.unshift({
+        id: `notif-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        category,
+        title,
+        message,
+        createdAt: new Date().toISOString(),
+        read: false
+      });
+      if (state.notifications.length > 100) {
+        state.notifications.length = 100;
+      }
+      persistNotifications();
+    }
+
+    function openSideDrawer() {
+      document.getElementById('side-drawer-backdrop')?.classList.remove('hidden');
+      document.getElementById('side-drawer')?.classList.remove('translate-x-full');
+    }
+
+    function closeSideDrawer() {
+      document.getElementById('side-drawer-backdrop')?.classList.add('hidden');
+      document.getElementById('side-drawer')?.classList.add('translate-x-full');
+    }
+
+    function selectDrawerTab(tabName) {
+      closeSideDrawer();
+      switchTab(tabName);
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ['home', 'pos', 'inventory', 'sales', 'customers', 'notifications'].forEach((t) => {
+        document.getElementById(`section-${t}`)?.classList.toggle('hidden', t !== tabName);
+        const navBtn = document.getElementById(`drawer-nav-${t}`);
+        if (navBtn) {
+          navBtn.className =
+            t === tabName
+              ? 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer bg-[#0F2922] text-white'
+              : 'w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-bold transition cursor-pointer text-slate-700 hover:bg-slate-100';
+        }
+      });
+
+      const viewLabel = document.getElementById('header-current-view-label');
+      if (viewLabel) viewLabel.textContent = TAB_TITLES[tabName] || 'الرئيسية';
+
+      if (tabName === 'home') renderHomeDashboard();
+      if (tabName === 'pos') {
+        populatePosItemSelect();
+        renderCurrentCart();
+      }
+      if (tabName === 'inventory') renderInventoryList();
+      if (tabName === 'sales') renderSalesAndCashboxes();
+      if (tabName === 'customers') renderCustomersList();
+      if (tabName === 'notifications') renderNotificationsCenter();
+    }
+
+    function renderAll() {
+      applyBrandLabels();
+      updateBadges();
+      renderHomeDashboard();
+      populatePosItemSelect();
+      renderCurrentCart();
+      renderInventoryList();
+      renderSalesAndCashboxes();
+      renderCustomersList();
+      renderNotificationsCenter();
+    }
+
+    function applyBrandLabels() {
+      const pName = state.settings.pharmacyName || DEFAULT_SETTINGS.pharmacyName;
+      const phName = state.settings.pharmacistName || DEFAULT_SETTINGS.pharmacistName;
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText('header-pharmacy-name', pName);
+      setText('header-pharmacist-name', phName);
+      setText('drawer-pharmacy-name', pName);
+      setText('drawer-pharmacist-name', `د. ${phName}`);
+      setText('home-pharmacy-name', pName);
+      setText('home-pharmacist-name', phName);
+      setText('footer-brand-label', `${pName} — الصيدلي المسؤول: ${phName}`);
+      document.title = `${pName} — نظام المبيعات والمخزون والذمم`;
+    }
+
+    function updateBadges() {
+      const lowCount = state.inventory.filter(
+        (item) => Number(item.stockTablets) <= Number(item.lowStockThreshold ?? 10)
+      ).length;
+      const debtorsCount = state.customers.filter((c) => getCustomerBalance(c.id) > 0.009).length;
+      const unreadNotifs = state.notifications.filter((n) => !n.read).length;
+
+      const setBadge = (id, count) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.textContent = toEnglishDigits(count);
+        el.classList.toggle('hidden', count <= 0);
+      };
+
+      setBadge('low-stock-badge', lowCount);
+      setBadge('debt-customers-badge', debtorsCount);
+      setBadge('notif-unread-badge', unreadNotifs);
+      setBadge('header-notif-badge', unreadNotifs);
+    }
+
+    function renderHomeDashboard() {
+      const todayKey = getTodayIsoKey();
+      const todayInvoices = state.invoices.filter((i) => i.dateKey === todayKey);
+
+      let todaySales = 0;
+      let todayProfit = 0;
+      const boxTotals = { cash: 0, palpay: 0, jawwalpay: 0, bop: 0, credit: 0 };
+
+      todayInvoices.forEach((inv) => {
+        const amt = Number(inv.total) || 0;
+        todaySales += amt;
+        todayProfit += Number(inv.profit) || 0;
+        const m = inv.paymentMethod || 'cash';
+        boxTotals[m] = (boxTotals[m] || 0) + amt;
+      });
+
+      state.customers.forEach((c) => {
+        (c.payments || []).forEach((p) => {
+          if (p.dateKey === todayKey) {
+            const cb = p.cashbox || 'cash';
+            boxTotals[cb] = (boxTotals[cb] || 0) + (Number(p.amount) || 0);
+          }
+        });
+      });
+
+      const lowCount = state.inventory.filter(
+        (item) => Number(item.stockTablets) <= Number(item.lowStockThreshold ?? 10)
+      ).length;
+      const debtors = state.customers.filter((c) => getCustomerBalance(c.id) > 0.009);
+      const totalDebt = debtors.reduce((sum, c) => sum + getCustomerBalance(c.id), 0);
+      const unreadNotifs = state.notifications.filter((n) => !n.read).length;
+
+      document.getElementById('home-today-date').textContent = formatDisplayDate(new Date());
+      document.getElementById('home-total-items').textContent = toEnglishDigits(state.inventory.length);
+      document.getElementById('home-low-stock-pill').textContent = toEnglishDigits(`${lowCount} منخفض`);
+      document.getElementById('home-today-sales').textContent = formatIls(todaySales);
+      document.getElementById('home-today-invoices-pill').textContent = toEnglishDigits(`${todayInvoices.length} فاتورة`);
+      document.getElementById('home-today-profit').textContent = formatIls(todayProfit);
+      document.getElementById('home-total-debt').textContent = formatIls(totalDebt);
+      document.getElementById('home-debtors-pill').textContent = toEnglishDigits(`${debtors.length} عميل`);
+      document.getElementById('home-unread-alerts').textContent = toEnglishDigits(unreadNotifs);
+
+      const totalBoxesToday =
+        (boxTotals.cash || 0) +
+        (boxTotals.palpay || 0) +
+        (boxTotals.jawwalpay || 0) +
+        (boxTotals.bop || 0) +
+        (boxTotals.credit || 0);
+
+      const homeBoxes = [
+        { label: 'نقدي', val: boxTotals.cash, cls: 'bg-emerald-50/70 border-emerald-200/80 text-emerald-950' },
+        { label: 'بال باي', val: boxTotals.palpay, cls: 'bg-sky-50/70 border-sky-200/80 text-sky-950' },
+        { label: 'جوال باي', val: boxTotals.jawwalpay, cls: 'bg-teal-50/70 border-teal-200/80 text-teal-950' },
+        { label: 'بنك فلسطين', val: boxTotals.bop, cls: 'bg-indigo-50/70 border-indigo-200/80 text-indigo-950' },
+        { label: 'آجل', val: boxTotals.credit, cls: 'bg-amber-50/70 border-amber-200/80 text-amber-950' },
+        { label: 'إجمالي الصناديق', val: totalBoxesToday, cls: 'bg-[#0F2922] border-[#1E4A3E] text-white' }
+      ];
+
+      const grid = document.getElementById('home-cashboxes-grid');
+      if (grid) {
+        grid.innerHTML = homeBoxes
+          .map(
+            (b) => `
+            <div class="rounded-xl border ${b.cls} p-3">
+              <span class="block text-xs font-bold opacity-85">${b.label}</span>
+              <span class="block text-base font-extrabold mt-1">${formatIls(b.val)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById('set-pharmacy-name').value = state.settings.pharmacyName || '';
+      document.getElementById('set-pharmacist-name').value = state.settings.pharmacistName || '';
+      document.getElementById('settings-modal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.add('hidden');
+    }
+
+    function handleSaveSettings(e) {
+      e.preventDefault();
+      const pName = (document.getElementById('set-pharmacy-name').value || '').trim();
+      const phName = (document.getElementById('set-pharmacist-name').value || '').trim();
+      if (!pName || !phName) return;
+
+      state.settings.pharmacyName = pName;
+      state.settings.pharmacistName = phName;
+      persistSettings();
+      closeSettingsModal();
+      renderAll();
+      showToast('تم حفظ إعدادات الصيدلية.', 'ok');
+    }
+
+    function resetDemoData() {
+      state.inventory = structuredClone(DEFAULT_INVENTORY);
+      state.invoices = [];
+      state.customers = structuredClone(DEFAULT_CUSTOMERS);
+      state.notifications = [];
+      state.cart = [];
+      persistInventory();
+      persistInvoices();
+      persistCustomers();
+      persistNotifications();
+      closeSettingsModal();
+      renderAll();
+      showToast('تمت استعادة البيانات التجريبية.', 'ok');
+    }
+
+    function checkBackupReminder() {
+      const banner = document.getElementById('backup-reminder-banner');
+      const textEl = document.getElementById('backup-reminder-text');
+      if (!banner || state.backupBannerDismissed) return;
+
+      if (!state.lastBackupAt) {
+        if (textEl) textEl.textContent = 'لم يتم تصدير نسخة احتياطية JSON بعد — يُنصح بحفظ نسخة لبيانات الصيدلية.';
+        banner.classList.remove('hidden');
+        return;
+      }
+
+      const daysSince = (Date.now() - new Date(state.lastBackupAt).getTime()) / (1000 * 60 * 60 * 24);
+      if (daysSince >= 7) {
+        if (textEl) {
+          textEl.textContent = toEnglishDigits(
+            `مرّ ${Math.floor(daysSince)} يوماً على آخر نسخة احتياطية JSON — يُنصح بتصدير نسخة جديدة.`
+          );
+        }
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function dismissBackupBanner() {
+      state.backupBannerDismissed = true;
+      document.getElementById('backup-reminder-banner')?.classList.add('hidden');
+    }
+
+    function updateLiveDateTimeClock() {
+      const el = document.getElementById('pos-live-datetime');
+      if (el) el.textContent = formatDateTime(new Date().toISOString());
+    }
+
+    function setupDynamicManifest() {
+      try {
+        const iconHref = document.getElementById('apple-touch-icon-svg')?.getAttribute('href') || '';
+        const manifestObj = {
+          name: 'Safi Pharm — صيدلية صافي فارم',
+          short_name: 'Safi Pharm',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#F4F7F6',
+          theme_color: '#0F2922',
+          icons: iconHref ? [{ src: iconHref, sizes: '180x180', type: 'image/svg+xml' }] : []
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('dynamic-manifest');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(blob);
+      } catch {}
+    }
+
+    function showToast(message, type = 'ok') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const styles = {
+        ok: 'bg-[#0F2922] text-white border-emerald-400',
+        warn: 'bg-amber-50 text-amber-950 border-amber-400',
+        err: 'bg-rose-600 text-white border-rose-800'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto border-r-4 rounded-xl px-4 py-3 shadow-lg text-xs sm:text-sm font-bold transition-all duration-300 ${styles[type] || styles.ok}`;
+      toast.textContent = toEnglishDigits(message);
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 250);
+      }, 2800);
+    }
+
+    function toEnglishDigits(input) {
+      return String(input ?? '')
+        .replace(/[٠-٩]/g, (d) => '0123456789'['٠١٢٣٤٥٦٧٨٩'.indexOf(d)])
+        .replace(/[۰-۹]/g, (d) => '0123456789'['۰۱۲۳۴۵۶۷۸۹'.indexOf(d)]);
+    }
+
+    function formatNum(num) {
+      const n = Number(num) || 0;
+      return toEnglishDigits(n.toFixed(2));
+    }
+
+    function formatIls(num) {
+      return `${formatNum(num)} ₪`;
+    }
+
+    function getTodayIsoKey(dateInput = new Date()) {
+      const d = new Date(dateInput);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(dateInput) {
+      const d = typeof dateInput === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(dateInput)
+        ? new Date(`${dateInput}T00:00:00`)
+        : new Date(dateInput);
+      if (isNaN(d.getTime())) return '—';
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = d.getFullYear();
+      return toEnglishDigits(`${day}/${month}/${year}`);
+    }
+
+    function formatDateTime(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '—';
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return toEnglishDigits(`${formatDisplayDate(d)} ${hh}:${mm}`);
+    }
+
+    function toDateTimeLocalValue(isoStr) {
+      const d = new Date(isoStr);
+      if (isNaN(d.getTime())) return '';
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${y}-${m}-${day}T${hh}:${mm}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</body>
+</html>
